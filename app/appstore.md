@@ -9,39 +9,44 @@ Tipsy Tug: Cargo Stack
 
 **Subtitle**
 ```
-Lugna pusselrabatter i pixlar
+Stapla lasten, trotsa vågorna
 ```
 
 **Promotional Text**
 ```
-Sätt solrosor i solen, ormbunkar i skuggan och flugsvampar vid vedstocken. Varje rabatt har exakt en lösning – hitta den och se fru Fernsbys gamla växthus blomma igen.
+Ett piano, en get och en bröllopstårta – och en liten bogserbåt. Stapla lasten från kranen, kasta loss och håll allt kvar på däck genom 15 sekunder av vågor.
 ```
 
 **Description**
 ```
-Tipsy Tug: Cargo Stack är ett lugnt logikpussel i pixelstil. Varje pussel är en rabatt, och varje växt har sin egen önskan. Skyltarna runt rabatten säger hur många växter varje rad och kolumn ska ha. Du behöver aldrig gissa – varje rabatt har exakt en lösning.
+Tipsy Tug: Cargo Stack är ett mysigt fysikspel om att stapla last, i pixelgrafik. Hamnkranen ger dig lasten en sak i taget. Vrid den, släpp den på däck och bygg en stapel som håller. Sedan kastar du loss – vågorna gungar båten i 15 sekunder, och det som är kvar ombord lämnas till öborna som väntar på bryggan.
 
-VARJE VÄXT HAR EN ÖNSKAN
-Solrosen vill ha sol och ingen annan solros runt sig. Ormbunken vill ha skugga och sällskap. Flugsvampen växer intill en vedstock. Näckrosen flyter i dammen, orkidén vill ha hela raden för sig själv, kaktusen vill stå ifred i solen och tulpanerna växer alltid i par.
+ALLT VÄGER OLIKA
+Lådor staplas fint. Tunnor rullar. Tårtan glider, golvuret välter och geten går omkring lite. Pianot är så tungt att hela båten krängar. Håll koll på mätaren och håll visaren i det gröna.
 
-660 KONTROLLERADE RABATTER
-Nio rum, från små rabatter på 3×3 rutor som lär ut reglerna till breda på 7×8 där alla sju sorterna växer tillsammans. För varje rum blir det fler växter i rabatten. Alla är kontrollerade av en lösare, så ren logik räcker alltid.
+30 ÖAR I TRE SKÄRGÅRDAR
+Börja i de lugna Ljusskären, segla vidare till de byiga Kobbarna och sluta i Stormskären med långa dyningar och tung last. Varje ö väntar på något särskilt – en fyrlins, en tuba, ett badkar.
 
-DAGENS RABATT
-Ett nytt pussel varje dag – samma för alla. Dela ditt resultat utan att avslöja lösningen och jämför med vänner genom en enkel vänkod.
+BYGG EN BÄTTRE BÅT
+Lägg lönen på varvet: bredare däck, köl med barlast och högre reling. Varvet bygger medan du är borta och säger till när delen är klar.
 
-VÄCK VÄXTHUSET TILL LIV
-Varje löst rabatt får fru Fernsbys växthus att växa. Lagade glasrutor, citronträd, lyktor, en sovande katt … rum för rum fylls det gamla växthuset med liv. Sällsynta krukor väntar på den som kommer tillbaka flera dagar i rad.
+DAGENS LAST OCH HELGSTORMAR
+En ny lastlista varje dag, samma för alla. Jämför hur mycket du fick hela vägen fram med vänner via en enkel vänkod. På helgerna ger Stormturen tredubbel lön.
 
-GJORT FÖR LUGNA STUNDER
-Märk rutor som ska stå tomma, ångra så mycket du vill och tryck på växten för att läsa regeln igen. Kör du fast? En vattendroppe visar en säker ruta. Ingen nedräkning, inga liv, ingen reklam.
+GJORT FÖR KORTA, GLADA STUNDER
+Varje tur tar ungefär en minut. Ångra ett släpp som gick fel, och kom tillbaka varje dag för en gåva från hamnkapten Kajsa. Inga timers som hindrar dig från att spela, inga liv, inga annonser.
 
-Inget konto behövs. Frivilliga engångsköp – åtta av de nio rummen och Dagens rabatt är gratis. Svenska och engelska.
+Inget konto behövs. Frivilliga engångsköp och ett frivilligt bojpaket – alla öar, dagens last och stormturen är gratis. Svenska och engelska.
 
 Gjort av 8bitcat.
 ```
 
 **Keywords**
 ```
-logik,pussel,trädgård,nonogram,sudoku,rutnät,hjärngympa,växter,blommor,pixel,mysig,dagens,tankenöt
+stapla,fysik,båt,bogserbåt,last,kran,balans,torn,vågor,pixel,mysigt,skärgård,dagens,öar,spel
+```
+
+**Copyright**
+```
+2026 8bitcat
 ```

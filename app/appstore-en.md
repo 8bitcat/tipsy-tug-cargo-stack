@@ -9,41 +9,41 @@ Tipsy Tug: Cargo Stack
 
 **Subtitle**
 ```
-Cozy pixel garden puzzles
+Stack the cargo, ride the waves
 ```
 
 **Promotional Text**
 ```
-Plant sunflowers in the sun, ferns in the shade and toadstools by the log. Every bed has exactly one solution – find it and see Mrs Fernsby's tipsytug bloom again.
+A piano, a goat and a wedding cake – and one little tugboat. Stack the cargo from the crane, cast off and keep it all on deck through 15 seconds of waves.
 ```
 
 **Description**
 ```
-Tipsy Tug: Cargo Stack is a calm logic puzzle in pixel art. Every puzzle is a flower bed, and every plant has its own wish. The signs around the bed tell you how many plants each row and column holds. No guessing – every bed has exactly one solution.
+Tipsy Tug: Cargo Stack is a cozy physics stacking game in pixel art. The harbor crane hands you the cargo one item at a time. Turn it, drop it on deck and build a stack that holds. Then cast off – the waves rock the boat for 15 seconds, and whatever stays aboard is delivered to the islanders waiting on the jetty.
 
-EVERY PLANT HAS A WISH
-The sunflower wants sun and no other sunflower around it. The fern wants shade and company. The toadstool grows next to a log. The water lily floats in the pond, the orchid wants its whole row to itself, the cactus wants to be left alone in the sun and tulips always grow in pairs.
+EVERYTHING HAS ITS OWN WEIGHT
+Crates stack neatly. Barrels roll. The cake slides, the grandfather clock topples and the goat walks around a little. The piano is heavy enough to tip the whole boat. Watch the heel gauge and keep the needle in the green.
 
-660 HAND-CHECKED BEDS
-Nine rooms, from tiny 3×3 beds that teach the rules to wide 7×8 beds where all seven kinds of plants grow together. Each room adds more plants to every bed. Each bed is checked by a solver, so pure logic always gets you there.
+30 ISLANDS IN THREE ARCHIPELAGOS
+Start in the calm Bright Skerries, sail on to the gusty Rocky Isles and finish in the Storm Skerries with long swells and heavy cargo. Every island waits for something special – a lighthouse lens, a tuba, a bathtub.
 
-DAILY BED
-A new puzzle every day – the same one for everyone. Share your result without spoiling the solution and compare with friends through a simple friend code.
+BUILD A BETTER BOAT
+Spend your pay at the shipyard: a wider deck, a ballast keel and higher rails. The yard builds while you are away and tells you when the part is ready.
 
-BRING THE GREENHOUSE BACK TO LIFE
-Every solved bed makes Mrs Fernsby's tipsytug grow. Mended panes, lemon trees, lanterns, a sleeping cat … room by room the old glasshouse fills with life. Rare pots are waiting for those who come back several days in a row.
+DAILY CARGO AND WEEKEND STORMS
+A new cargo list every day, the same for everyone. Compare how much you got all the way there with friends through a simple friend code. On weekends the Storm Run pays triple.
 
-MADE FOR CALM PLAY
-Mark squares that must stay empty, undo as much as you like and tap the plant to read its rule again. Stuck? A drop of water shows one safe square. No countdowns, no lives, no ads.
+MADE FOR SHORT, HAPPY SESSIONS
+Each trip takes about a minute. Undo a drop when it goes wrong, and come back every day for a gift from harbor master Kajsa. No timers that stop you from playing, no lives, no ads.
 
-No account needed. Optional one-time purchases – eight of the nine rooms and the Daily Bed are free. English and Swedish.
+No account needed. Optional one-time purchases and an optional life buoy pack – every island, the daily cargo and the storm run are free. English and Swedish.
 
 Made by 8bitcat.
 ```
 
 **Keywords**
 ```
-logic,puzzle,garden,nonogram,sudoku,grid,brain,plants,flowers,pixel,cozy,relax,daily,deduction
+stack,stacking,physics,boat,tugboat,cargo,crane,balance,tower,waves,pixel,cozy,casual,daily,islands
 ```
 
 **Support URL**
@@ -63,23 +63,23 @@ https://8bitcat.github.io/tipsy-tug-cargo-stack/
 
 **Notes**
 ```
-1) No account or login. The very first start goes straight into the first puzzle (The Orangery 1), where the gardener Mrs Fernsby explains the game in a few speech bubbles – tap to continue. After that the app opens on the title screen: PLAY continues with the next puzzle, DAILY BED opens today's puzzle. Round buttons below: tipsytug, gift, shop (basket), friends, settings.
+1) No account or login. The very first start goes straight into the first island (Quay Islet), where harbor master Kajsa explains the game in six short speech bubbles (tap to continue; "Skip the guide" skips it; Settings > "Show the guide again" replays it). After that the app opens on the title screen: PLAY continues with the next island, TODAY'S CARGO opens the daily cargo list (on Saturdays and Sundays the row shows DAILY and STORM, the weekend storm run). Round buttons below: sea chart, shipyard (wrench), gift, shop (chest), friends, settings.
 
-2) How to play (portrait): the bed is a grid. The signs above and to the left show how many plants each column and row must hold, and the number on each seed card at the bottom shows how many of that plant are left. Tap a seed card, then tap a square to plant. Yellow soil is sun, blue soil is shade. Each plant has a rule (tap the book button for the full rule): sunflower = sun, no other sunflower in the eight squares around; fern = shade, at least one plant directly next to it; toadstool = next to a log. A plant that breaks its rule looks sad and gets a red mark. The marker card puts a stick in a square that must stay empty, the trowel removes. Top right: rule book, undo and the water drop (a hint: shows one safe square). When every rule and every number is right, the bed blooms and you get 1–3 stars (3 without hints).
+2) How to play (portrait): the crane holds one cargo item at a time. Drag a finger sideways to move the hook and lift the finger to drop the item on the boat. TURN rotates the item 90 degrees, UNDO lifts the last item back to the hook (one free undo per trip, more from the daily gift or the Life Buoy pack). The gauge top left shows how much the boat heels. When the cargo is aboard, tap CAST OFF: the waves rock the boat for 15 seconds and items can slide or fall overboard. On arrival the harbor box shows how many items were delivered, the pay in coins (half the value of lost items is deducted) and 1-3 stars (3 = everything delivered).
 
-3) Purpose and audience: a casual logic puzzle for all ages (4+). No violence, chat, user content or gambling.
+3) Purpose and audience: a casual physics game for all ages (4+). No violence, chat, user content or gambling.
 
-4) In-app purchases: Gardener's Key (non-consumable: all rooms including the Cactus Corner, opens the five star-locked rooms right away, no waiting time for hints, double growth for the tipsytug), Cactus Corner (non-consumable: a room with 60 puzzles – it is the fourth room on the level map, arrow to the right three times, and shows a button to the shop) and Watering Can (consumable: 15 hints). Nothing is required to finish the 600 free puzzles (eight rooms, the later ones open with stars earned by playing) or the Daily Bed. Restore purchases is in the shop.
+4) In-app purchases: The Captain's Fleet (non-consumable: three more boats - barge, catamaran, steamer - chosen in the Shipyard, and double coins on every trip), Shipyard Pack (non-consumable: 3,000 coins, deck and keel one level up, and the current yard build finishes at once) and Life Buoy (consumable: 10 undos and 5 life buoys; a buoy catches the first item that falls overboard on a trip). Nothing is required to finish all 30 islands, the daily cargo or the storm run. Restore purchases is in the shop and in the settings.
 
-5) Friends: optional and without accounts. Opening the friends list creates a random friend code and a made-up garden name from two fixed word lists (for example "Happy Sunflower 42"). Players cannot type names or messages, so there is no user generated content. Friends who have exchanged codes see each other's Daily Bed result (time, hints, stars) and streak. Stored on our own server tipsytug.8bitcat.io and deleted after eight weeks without use.
+5) Friends: optional and without accounts. Opening the friends list creates a random friend code and a made-up harbor name from two fixed word lists (for example "Happy Gull 42"). Players cannot type names or messages, so there is no user generated content. Friends who have exchanged codes see each other's daily cargo result (items delivered, pay) and streak. Stored on our own server tipsytug.8bitcat.io and deleted after eight weeks without use.
 
-6) Notifications: the game asks for permission only after the second solved puzzle, with its own explanation first. Local reminders (today's gift, the Daily Bed, a streak about to break) at most twice a day, never between 21:00 and 08:00. If allowed, the push token, language and time zone are sent to tipsytug.8bitcat.io, which sends one reminder after several days without play; the token is deleted after four weeks or when reminders are turned off in the settings.
+6) Notifications: the game asks for permission only after the second successful trip, with its own explanation first. Local reminders (today's gift, the daily cargo, a streak about to break, the shipyard finishing a part) at most twice a day, never between 21:00 and 08:00. If allowed, the push token, language and time zone are sent to tipsytug.8bitcat.io, which sends one reminder after several days without play and one when a friend beats the daily cargo; the token is deleted after four weeks or when notifications are turned off in the settings.
 
-7) Data: we do not track. No ATT, IDFA or ad/analytics SDK. Anonymous usage statistics (a random install id not linked to the user, app version and a few game events) go to our own server stats.8bitcat.io; declared in App Privacy as Product Interaction and Device ID (Analytics) plus Device ID and Gameplay Content (App Functionality: the push token and the Daily Bed result friends can see), not linked, not used for tracking. Game updates (HTML/JS content only) are checked at https://8bitcat.github.io/tipsy-tug-cargo-stack/version.json. Apple's rating prompt (SKStoreReviewController) may appear after a good moment (a bed solved with three stars), never from a button; the "Rate the game" button in the settings opens the App Store review page. MORE GAMES in the settings only lists our own apps and opens the App Store.
+7) Data: we do not track. No ATT, IDFA or ad/analytics SDK. Anonymous usage statistics (a random install id not linked to the user, app version and a few game events) go to our own server stats.8bitcat.io; declared in App Privacy as Product Interaction and Device ID (Analytics) plus Device ID and Gameplay Content (App Functionality: the push token and the daily cargo result friends can see), not linked, not used for tracking. Game updates (HTML/JS content only) are checked at https://8bitcat.github.io/tipsy-tug-cargo-stack/version.json. Apple's rating prompt (SKStoreReviewController) may appear after a good moment (a trip with three stars), never from a button; the "Rate the game" button in the settings opens the App Store review page. "More games from 8bitcat" in the settings only lists our own apps and opens the App Store.
 
 8) Regional differences: none. English and Swedish, following the device language. Not offered in China mainland.
 
-9) Third-party content: none. All art, characters, names, puzzles and code are original (8bitcat).
+9) Third-party content: the open-source physics library Matter.js (MIT license). All art, characters, names, levels and game code are original (8bitcat).
 
 10) Video: the attached video is a screen capture of this same game (the HTML/JS that is in the app) running in our browser test harness in iPhone portrait format. No purchase is made in the video; in the app the shop buttons show the App Store price and use StoreKit.
 ```
