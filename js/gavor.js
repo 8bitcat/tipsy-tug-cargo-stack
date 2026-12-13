@@ -1,15 +1,14 @@
-// DAGENS BELÖNING och sviten (dagar i rad). Sju kort, ett per kalenderdag man öppnar växthuset. En missad dag tar
+// DAGENS BELÖNING och sviten (dagar i rad). Sju fraktsedlar, en per kalenderdag man öppnar spelet. En missad dag tar
 // inte bort något: kortserien fortsätter där man var. Sviten är förlåtande: ett frysskydd räddar en missad dag
-// (man får ett nytt var sjunde dag i rad, högst två), och 3, 7, 14 och 30 dagar firas – 7, 14 och 30 med en
-// sällsynt kruka till växthuset. Dagen räknas på telefonens lokala datum.
-// Läget sparas för sig (tipsytug.gavor), så att «Börja om» inte tar bort sviten.
+// (man får ett nytt var sjunde dag i rad, högst två), och 3, 7, 14 och 30 dagar firas. Dagen räknas på telefonens
+// lokala datum. Läget sparas för sig (tipsytug.gavor), så att «Börja om» inte tar bort sviten.
 import { save, persist } from './state.js';
 const KEY = 'tipsytug.gavor';
-// tips = vattendroppar (tips), grow = tillväxt i växthuset, rare = en sällsynt kruka (första varven)
+// coins = mynt, undos = ångra-drag, buoys = räddningsbojar
 export const CARDS = [
-  { tips: 1 }, { grow: 3 }, { tips: 1 }, { grow: 5 }, { mystery: true }, { tips: 2 }, { tips: 3, grow: 10, big: true },
+  { coins: 100 }, { undos: 2 }, { coins: 150 }, { buoys: 1 }, { mystery: true }, { coins: 300 }, { coins: 500, buoys: 2, big: true },
 ];
-export const MILESTONES = [{ n: 3, tips: 2 }, { n: 7, rare: 1 }, { n: 14, rare: 2 }, { n: 30, rare: 3 }];
+export const MILESTONES = [{ n: 3, undos: 3 }, { n: 7, buoys: 2 }, { n: 14, coins: 1500 }, { n: 30, coins: 3000 }];
 function read() { try { return { ix: 0, last: '', streak: 0, freeze: 1, best: 0, weeks: 0, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return { ix: 0, last: '', streak: 0, freeze: 1, best: 0, weeks: 0 }; } }
 export const gv = read();
 function persistG() { try { localStorage.setItem(KEY, JSON.stringify(gv)); } catch { /* ingen lagring */ } }
@@ -27,8 +26,10 @@ export function streakNow(now = Date.now()) {
 }
 export const freezes = () => gv.freeze;
 export const nextMilestone = (n = streakNow()) => MILESTONES.find((m) => m.n > n) || null;
+// svitbonus på lönen: +5 % per dag i rad, högst +50 %
+export const streakBonus = () => Math.min(0.5, 0.05 * Math.max(0, streakNow() - 1));
 
-// tar emot dagens kort → { card, ix, tips, grow, rare, streak, usedFreeze, milestone } eller null om redan taget
+// tar emot dagens kort → { card, ix, coins, undos, buoys, streak, usedFreeze, milestone } eller null om redan taget
 export function claim(now = Date.now()) {
   if (!giftReady(now)) return null;
   const today = dayKey(now), gap = gv.last ? daysBetween(gv.last, today) : 1;
@@ -39,17 +40,16 @@ export function claim(now = Date.now()) {
   gv.last = today; gv.best = Math.max(gv.best, gv.streak);
   if (gv.streak % 7 === 0) gv.freeze = Math.min(2, gv.freeze + 1);
   const ix = gv.ix % 7, card = CARDS[ix];
-  const out = { card, ix, tips: card.tips || 0, grow: card.grow || 0, rare: 0, streak: gv.streak, usedFreeze, milestone: null };
+  const out = { card, ix, coins: card.coins || 0, undos: card.undos || 0, buoys: card.buoys || 0, streak: gv.streak, usedFreeze, milestone: null };
   if (card.mystery) {
     let h = 0; for (const c of today) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-    if (gv.weeks < 3 && !save.rare.includes(4 + gv.weeks)) out.rare = 4 + gv.weeks; else if (h % 2) out.tips = 3; else out.grow = 8;
+    if (h % 3 === 0) out.buoys = 2; else if (h % 3 === 1) out.undos = 4; else out.coins = 400;
   }
   if (ix === 6) gv.weeks += 1;
   gv.ix = (gv.ix + 1) % 7;
   const ms = MILESTONES.find((m) => m.n === gv.streak);
-  if (ms) { out.milestone = ms; out.tips += ms.tips || 0; if (ms.rare && !save.rare.includes(ms.rare)) out.rare2 = ms.rare; }
-  save.hints += out.tips; save.growth += out.grow;
-  for (const r of [out.rare, out.rare2]) if (r && !save.rare.includes(r)) save.rare.push(r);
+  if (ms) { out.milestone = ms; out.coins += ms.coins || 0; out.undos += ms.undos || 0; out.buoys += ms.buoys || 0; }
+  save.coins += out.coins; save.undos += out.undos; save.buoys += out.buoys;
   persistG(); persist();
   return out;
 }

@@ -1,8 +1,8 @@
 // Tipsy Tug: Cargo Stack – servern (Cloudflare Worker + en SQLite-Durable Object, gratisnivån).
 // Ingen cron: kontots fem gratis-cron är upptagna, så timjobbet (kom-tillbaka + städning) går på Durable Objectens
 // eget larm (alarm), som ställer om sig självt en timme fram.
-// Den gör tre saker: vänner (vänkod, ingen inloggning, inga egna namn), dagens rabatt (resultat + placering bland
-// vännerna + «din vän löste dagens»-push) och kom-tillbaka-push till den som inte öppnat spelet på 6 dagar.
+// Den gör tre saker: vänner (vänkod, ingen inloggning, inga egna namn), dagens last (resultat + placering bland
+// vännerna + «din vän fick 14 saker fram»-push) och kom-tillbaka-push till den som inte öppnat spelet på 6 dagar.
 // Allt är POST med JSON och svarar {ok: true, …} eller {ok: false, fel}. id = telefonens slumpade spelar-id (32 hex).
 //
 //   POST /hej {id, lang, tz, token?, on?}  → skapar/uppdaterar spelaren (tz = getTimezoneOffset i minuter), sedd = nu;
@@ -10,7 +10,7 @@
 //   POST /van {id, kod}                    → lägger till en vän (ömsesidigt). Fel: okand_kod, egen_kod, for_manga.
 //                                            Svar {ok, van: {kod, namn}, ny}; den nya vännen får en push
 //   POST /bort {id, kod}                   → tar bort vännen åt båda håll. {ok}
-//   POST /dagens {id, dag, t, h, s}        → sparar första resultatet för dagen (dag = dagar sedan 2026-12-01, bara
+//   POST /dagens {id, dag, n, v}           → sparar bästa resultatet för dagen (n saker fram, v lön) (dag = dagar sedan 2026-12-01, bara
 //                                            dagens ±1), pushar vännerna som inte löst. Svar {ok, plats, ny, dagens}
 //   POST /vanner {id, dag}                 → {ok, kod, namn, dagens, svit, vanner: [{kod, namn, inne, dagens, svit}]}
 //   POST /token {token, lang, tz, on, id?} → som förr: sparar bara pushkoden (med id: samma som /hej)
@@ -41,16 +41,16 @@ const MAX_VANNER = 50, INNE = 5 * 60e3, SPARA_DAGENS = 60, GLOM_SPELARE = 400 * 
 
 const TEXT = {
   tillbaka: {
-    sv: 'Dina växter saknar dig! Fru Fernsby har sått en ny rabatt. 🌻',
-    en: 'Your plants miss you! Mrs Fernsby has sown a new bed. 🌻',
+    sv: 'Öborna saknar dig! Tuffis har ångan uppe och dagens last väntar på kajen. ⚓',
+    en: 'The islanders miss you! Tuffis has steam up and today\'s cargo is waiting on the quay. ⚓',
   },
   nyvan: {
-    sv: (namn) => `${namn} lade till dig som vän i växthuset. 🌱`,
-    en: (namn) => `${namn} added you as a friend in the tipsytug. 🌱`,
+    sv: (namn) => `${namn} lade till dig som vän i hamnen. ⚓`,
+    en: (namn) => `${namn} added you as a friend in the harbour. ⚓`,
   },
   dagens: {
-    sv: (namn, tid) => `${namn} löste dagens rabatt på ${tid}. Kan du slå det?`,
-    en: (namn, tid) => `${namn} solved today's bed in ${tid}. Can you beat that?`,
+    sv: (namn, n) => `${namn} fick ${n} saker hela vägen fram på dagens tur. Slå det!`,
+    en: (namn, n) => `${namn} got ${n} items all the way on today's run. Beat that!`,
   },
 };
 const sprak = (l) => (l === 'sv' ? 'sv' : 'en');
@@ -193,10 +193,10 @@ export default {
       return svar({ ok: true });
     }
     if (stig === '/dagens') {
-      const dag = hel(d.dag), t = hel(d.t), h = hel(d.h), s = hel(d.s);
+      const dag = hel(d.dag), n = hel(d.n), v = hel(d.v);
       if (!(Math.abs(dag - dagNu(nu)) <= 1)) return svar({ ok: false, fel: 'dag' });
-      if (!(t >= 5 && t <= 86400 && h >= 0 && h <= 99 && s >= 1 && s <= 3)) return svar({ ok: false, fel: 'resultat' });
-      const r = await hub.losDagens(id, dag, t, h, s, nu);
+      if (!(n >= 0 && n <= 30 && v >= 0 && v <= 100000)) return svar({ ok: false, fel: 'resultat' });
+      const r = await hub.losDagens(id, dag, n, v, nu);
       const ut = { ok: true, plats: r.plats, ny: r.ny, dagens: r.dagens };
       if (torr) ut.push = r.push.map((p) => ({ kod: p.kod, text: p.text }));
       else ctx.waitUntil(skickaVanpush(env, r.push));
@@ -217,7 +217,7 @@ export default {
 //          vanpush_dag (mottagarens lokala dagnummer för senaste vänpushen – högst en per dag)
 //          En pushkod utan spelare (gamla /token) ligger som en rad med id 'tok:<koden>' och kod NULL.
 // vanner   a, b – båda riktningarna sparas (a→b och b→a)
-// dagens   id, dag, t (sekunder), h (tips), s (stjärnor) – första resultatet per dag
+// dagens   id, dag, n (saker fram), v (lön) – bästa resultatet per dag
 export class Hub extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
@@ -227,7 +227,7 @@ export class Hub extends DurableObject {
       CREATE INDEX IF NOT EXISTS spelare_sedd ON spelare (sedd);
       CREATE INDEX IF NOT EXISTS spelare_token ON spelare (token);
       CREATE TABLE IF NOT EXISTS vanner (a TEXT NOT NULL, b TEXT NOT NULL, PRIMARY KEY (a, b));
-      CREATE TABLE IF NOT EXISTS dagens (id TEXT NOT NULL, dag INTEGER NOT NULL, t INTEGER NOT NULL, h INTEGER NOT NULL, s INTEGER NOT NULL, PRIMARY KEY (id, dag));
+      CREATE TABLE IF NOT EXISTS dagens (id TEXT NOT NULL, dag INTEGER NOT NULL, n INTEGER NOT NULL, v INTEGER NOT NULL, PRIMARY KEY (id, dag));
       CREATE INDEX IF NOT EXISTS dagens_dag ON dagens (dag);`);
     // timjobbet: larmet sätts första gången hubben vaknar och ställer sedan om sig självt
     ctx.blockConcurrencyWhile(async () => { if ((await ctx.storage.getAlarm()) == null) await ctx.storage.setAlarm(Date.now() + H); });
@@ -344,13 +344,15 @@ export class Hub extends DurableObject {
     if (hen) this.sql.exec('DELETE FROM vanner WHERE (a = ? AND b = ?) OR (a = ? AND b = ?)', id, hen.id, hen.id, id);
   }
 
-  // ---------- dagens rabatt ----------
-  losDagens(id, dag, t, h, s, nu) {
+  // ---------- dagens last ----------
+  losDagens(id, dag, n, v, nu) {
     const jag = this.finns(id, nu);
-    let rad = this.en('SELECT t, h, s FROM dagens WHERE id = ? AND dag = ?', id, dag);
+    let rad = this.en('SELECT n, v FROM dagens WHERE id = ? AND dag = ?', id, dag);
     const ny = !rad;
-    if (ny) { this.sql.exec('INSERT INTO dagens (id, dag, t, h, s) VALUES (?, ?, ?, ?, ?)', id, dag, t, h, s); rad = { t, h, s }; }
-    const plats = 1 + this.en('SELECT COUNT(*) AS n FROM vanner v JOIN dagens d ON d.id = v.b WHERE v.a = ? AND d.dag = ? AND d.t < ?', id, dag, rad.t).n;
+    // bästa turen för dagen gäller (flest saker fram, sedan högst lön)
+    if (ny) { this.sql.exec('INSERT INTO dagens (id, dag, n, v) VALUES (?, ?, ?, ?)', id, dag, n, v); rad = { n, v }; }
+    else if (n > rad.n || (n === rad.n && v > rad.v)) { this.sql.exec('UPDATE dagens SET n = ?, v = ? WHERE id = ? AND dag = ?', n, v, id, dag); rad = { n, v }; }
+    const plats = 1 + this.en('SELECT COUNT(*) AS n FROM vanner x JOIN dagens d ON d.id = x.b WHERE x.a = ? AND d.dag = ? AND (d.n > ? OR (d.n = ? AND d.v > ?))', id, dag, rad.n, rad.n, rad.v).n;
     const push = [];
     if (ny) {
       const namn = namnAvKod(jag.kod);
@@ -362,7 +364,7 @@ export class Hub extends DurableObject {
         // antecknas direkt, så att två vänner som löser samtidigt inte ger två notiser
         this.sql.exec('UPDATE spelare SET vanpush_dag = ? WHERE id = ?', ld, r.id);
         const l = sprak(r.lang);
-        push.push({ id: r.id, kod: r.kod, token: r.token, text: TEXT.dagens[l](namnText(namn, l), mss(rad.t)), collapse: 'van', bokad: true });
+        push.push({ id: r.id, kod: r.kod, token: r.token, text: TEXT.dagens[l](namnText(namn, l), rad.n), collapse: 'van', bokad: true });
       }
     }
     return { plats, ny, dagens: rad, push };
@@ -376,10 +378,10 @@ export class Hub extends DurableObject {
   }
   vanner(id, dag, nu) {
     const jag = this.finns(id, nu);
-    const lista = this.alla(`SELECT s.id, s.kod, s.sedd, d.t, d.h, d.s FROM vanner v JOIN spelare s ON s.id = v.b
-      LEFT JOIN dagens d ON d.id = s.id AND d.dag = ? WHERE v.a = ?`, dag, id)
-      .map((r) => ({ kod: r.kod, namn: namnAvKod(r.kod), inne: nu - r.sedd < INNE, dagens: r.t == null ? null : { t: r.t, h: r.h, s: r.s }, svit: this.svit(r.id, dag) }))
-      .sort((x, y) => (x.dagens && y.dagens ? x.dagens.t - y.dagens.t || x.dagens.h - y.dagens.h : (x.dagens ? -1 : y.dagens ? 1 : y.svit - x.svit)) || (x.kod < y.kod ? -1 : 1));
-    return { kod: jag.kod, namn: namnAvKod(jag.kod), dagens: this.en('SELECT t, h, s FROM dagens WHERE id = ? AND dag = ?', id, dag), svit: this.svit(id, dag), vanner: lista };
+    const lista = this.alla(`SELECT s.id, s.kod, s.sedd, d.n, d.v FROM vanner x JOIN spelare s ON s.id = x.b
+      LEFT JOIN dagens d ON d.id = s.id AND d.dag = ? WHERE x.a = ?`, dag, id)
+      .map((r) => ({ kod: r.kod, namn: namnAvKod(r.kod), inne: nu - r.sedd < INNE, dagens: r.n == null ? null : { n: r.n, v: r.v }, svit: this.svit(r.id, dag) }))
+      .sort((x, y) => (x.dagens && y.dagens ? y.dagens.n - x.dagens.n || y.dagens.v - x.dagens.v : (x.dagens ? -1 : y.dagens ? 1 : y.svit - x.svit)) || (x.kod < y.kod ? -1 : 1));
+    return { kod: jag.kod, namn: namnAvKod(jag.kod), dagens: this.en('SELECT n, v FROM dagens WHERE id = ? AND dag = ?', id, dag), svit: this.svit(id, dag), vanner: lista };
   }
 }

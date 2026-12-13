@@ -12,28 +12,34 @@ try { muted = localStorage.getItem(LJUD_KEY) === 'av'; musicOff = localStorage.g
 // spelets namn → { f: fil i audio/sfx/, v: volym 0..1, j: slumpad tonhöjd ±, med: [[annat ljud, fördröjning s]] }
 const SFX = {
   click: { f: 'klick', v: 0.5, j: 0.05 },         // knappar och val
-  open: { f: 'oppna', v: 0.45, j: 0.03 },         // en ruta öppnas (fröpåse)
+  open: { f: 'oppna', v: 0.45, j: 0.03 },         // en ruta öppnas (segelduk)
   close: { f: 'stang', v: 0.4, j: 0.03 },
-  plant: { f: 'plantera', v: 0.6, j: 0.08 },      // ett frö trycks ner
-  dig: { f: 'sudda', v: 0.5, j: 0.06 },           // en växt tas upp
-  mark: { f: 'kryss', v: 0.45, j: 0.08 },         // märkpinnen
-  fel: { f: 'fel', v: 0.5, j: 0.03 },             // går inte / regeln bryts
-  rule: { f: 'regel', v: 0.4, j: 0.0 },           // en rad eller kolumn stämmer
-  bloom: { f: 'blom', v: 0.5, j: 0.12 },          // en växt slår ut
-  solved: { f: 'lost', v: 0.6, j: 0 },            // rabatten är löst
-  star: { f: 'stjarna', v: 0.5, j: 0.04 },
-  hint: { f: 'tips', v: 0.55, j: 0.04 },
-  water: { f: 'vattna', v: 0.5, j: 0.03 },
-  gift: { f: 'gava', v: 0.55, j: 0 },
-  pot: { f: 'kruka', v: 0.55, j: 0.05 },          // något nytt i växthuset
-  room: { f: 'rum', v: 0.55, j: 0 },              // nytt rum
+  fel: { f: 'fel', v: 0.5, j: 0.03 },             // går inte
   buy: { f: 'kop', v: 0.55, j: 0 },
-  page: { f: 'sida', v: 0.45, j: 0.05 },
-  bird: { f: 'fagel', v: 0.3, j: 0.1 },
-  drip: { f: 'droppe', v: 0.35, j: 0.15 },
+  gift: { f: 'gava', v: 0.55, j: 0 },
+  star: { f: 'stjarna', v: 0.5, j: 0.04 },
+  crane: { f: 'kran', v: 0.35, j: 0.08 },         // kroken hämtar nästa sak
+  release: { f: 'slapp', v: 0.5, j: 0.08 },       // kroken släpper
+  land_wood: { f: 'landa_tra', v: 0.6, j: 0.1 },  // trä mot däck
+  land_soft: { f: 'landa_mjuk', v: 0.6, j: 0.1 }, // säck, hö, tårta
+  land_heavy: { f: 'landa_tung', v: 0.7, j: 0.05 },
+  creak: { f: 'gnissel', v: 0.4, j: 0.12 },       // båten krängar
+  splash: { f: 'plask', v: 0.65, j: 0.08 },
+  splash_small: { f: 'plask_litet', v: 0.5, j: 0.1 },
+  goat: { f: 'get', v: 0.55, j: 0.1 },
+  whistle: { f: 'vissla', v: 0.5, j: 0.02 },      // KASTA LOSS
+  wave: { f: 'vag', v: 0.4, j: 0.1 },
+  buoy: { f: 'boj', v: 0.6, j: 0.05 },
+  arrive: { f: 'framme', v: 0.6, j: 0 },
+  coins: { f: 'mynt', v: 0.5, j: 0.05 },
+  sad: { f: 'synd', v: 0.45, j: 0 },
+  yard: { f: 'varv', v: 0.5, j: 0.03 },
+  gull: { f: 'mas', v: 0.3, j: 0.1 },
+  bell: { f: 'klocka', v: 0.45, j: 0.02 },
+  thunder: { f: 'aska', v: 0.5, j: 0.05 },
 };
-const LOOPS = { amb: { f: 'vaxthus', v: 0.22 } };
-const MUSIC = { meny: { f: 'meny', v: 0.3 }, pussel: { f: 'pussel', v: 0.26 }, pussel2: { f: 'pussel2', v: 0.26 } };
+const LOOPS = { harbor: { f: 'hamn', v: 0.22 }, sea: { f: 'hav', v: 0.28 } };
+const MUSIC = { meny: { f: 'meny', v: 0.3 }, lasta: { f: 'lasta', v: 0.26 }, resa: { f: 'resa', v: 0.28 } };
 
 // ---------- laddning ----------
 const buf = {};            // nyckel → AudioBuffer (null = gick inte att ladda)
@@ -115,23 +121,29 @@ const SYNTH = {
   click: () => tone(520, 420, 0.05, 'triangle', 0.3),
   open: () => { noise(0.06, 0.1, 2500); tone(523, 784, 0.08, 'triangle', 0.18); },
   close: () => { noise(0.05, 0.08, 2000); tone(600, 400, 0.07, 'triangle', 0.15); },
-  plant: () => { noise(0.07, 0.25, 500); tone(260, 180, 0.08, 'triangle', 0.25); tone(N.e5, N.g5, 0.08, 'sine', 0.12, 0.05); },
-  dig: () => { noise(0.09, 0.2, 350); tone(220, 300, 0.07, 'triangle', 0.15); },
-  mark: () => { noise(0.03, 0.2, 1500); tone(700, 500, 0.04, 'triangle', 0.18); },
   fel: () => { tone(200, 160, 0.14, 'triangle', 0.3); tone(150, 120, 0.16, 'sine', 0.25, 0.05); },
-  rule: () => { tone(N.e6, N.e6, 0.22, 'sine', 0.2); tone(N.g6, N.g6, 0.3, 'sine', 0.12, 0.04); },
-  bloom: () => { tone(N.c6, N.c6, 0.12, 'sine', 0.18); tone(N.e6, N.e6, 0.16, 'sine', 0.14, 0.05); },
-  solved: () => [N.c5, N.e5, N.g5, N.c6, N.e6].forEach((f, i) => { tone(f, f, 0.5, 'sine', 0.2, i * 0.09); tone(f * 2, f * 2, 0.3, 'triangle', 0.05, i * 0.09); }),
-  star: () => { tone(N.g6, N.g6, 0.1, 'sine', 0.22); tone(N.c6 * 2, N.c6 * 2, 0.25, 'sine', 0.14, 0.07); },
-  hint: () => { tone(1400, 500, 0.09, 'sine', 0.3); tone(700, 900, 0.12, 'sine', 0.15, 0.09); },
-  water: () => { noise(0.5, 0.12, 1800); tone(900, 600, 0.3, 'sine', 0.08); },
-  gift: () => [N.e5, N.g5, N.c6, N.e6].forEach((f, i) => tone(f, f, 0.25, 'sine', 0.22, i * 0.1)),
-  pot: () => { tone(900, 700, 0.05, 'triangle', 0.25); tone(1300, 1300, 0.18, 'sine', 0.14, 0.03); },
-  room: () => [N.c5, N.g5, N.c6, N.e6, N.g6].forEach((f, i) => tone(f, f, 0.4, 'sine', 0.22, i * 0.13)),
   buy: () => { tone(N.g5, N.g5, 0.1, 'sine', 0.22); tone(N.c6, N.c6, 0.1, 'sine', 0.22, 0.08); tone(N.e6, N.e6, 0.3, 'sine', 0.2, 0.16); },
-  page: () => noise(0.09, 0.12, 2500),
-  bird: () => { tone(2800, 3400, 0.06, 'sine', 0.08); tone(3200, 2600, 0.07, 'sine', 0.08, 0.09); tone(3000, 3600, 0.05, 'sine', 0.06, 0.2); },
-  drip: () => tone(1500, 700, 0.07, 'sine', 0.15),
+  gift: () => [N.e5, N.g5, N.c6, N.e6].forEach((f, i) => tone(f, f, 0.25, 'sine', 0.22, i * 0.1)),
+  star: () => { tone(N.g6, N.g6, 0.1, 'sine', 0.22); tone(N.c6 * 2, N.c6 * 2, 0.25, 'sine', 0.14, 0.07); },
+  crane: () => { tone(180, 240, 0.25, 'sawtooth', 0.05); noise(0.2, 0.04, 3000); },
+  release: () => { tone(900, 600, 0.05, 'square', 0.1); noise(0.03, 0.12, 2500); },
+  land_wood: () => { noise(0.06, 0.35, 300); tone(180, 120, 0.09, 'triangle', 0.35); },
+  land_soft: () => { noise(0.08, 0.25, 200); tone(120, 90, 0.1, 'sine', 0.3); },
+  land_heavy: () => { noise(0.12, 0.4, 120); tone(110, 70, 0.2, 'triangle', 0.4); tone(N.c5 / 2, N.c5 / 2, 0.5, 'sine', 0.1, 0.02); },
+  creak: () => { tone(320, 260, 0.35, 'sawtooth', 0.03); tone(340, 300, 0.3, 'sawtooth', 0.02, 0.1); },
+  splash: () => { noise(0.5, 0.35, 600); tone(300, 90, 0.25, 'sine', 0.15); },
+  splash_small: () => { noise(0.25, 0.22, 900); tone(500, 200, 0.12, 'sine', 0.12); },
+  goat: () => { tone(420, 380, 0.25, 'sawtooth', 0.08); tone(440, 360, 0.2, 'square', 0.04, 0.02); },
+  whistle: () => { tone(620, 620, 0.9, 'sine', 0.18); tone(930, 930, 0.9, 'sine', 0.08); },
+  wave: () => noise(0.6, 0.08, 400),
+  buoy: () => { tone(300, 500, 0.12, 'sine', 0.2); noise(0.15, 0.12, 900, 0.05); },
+  arrive: () => [N.c5, N.e5, N.g5, N.c6, N.e6].forEach((f, i) => { tone(f, f, 0.4, 'triangle', 0.18, i * 0.1); tone(f / 2, f / 2, 0.3, 'sine', 0.1, i * 0.1); }),
+  coins: () => { tone(N.e6, N.e6, 0.06, 'square', 0.08); tone(N.g6, N.g6, 0.08, 'square', 0.06, 0.05); },
+  sad: () => { tone(220, 200, 0.25, 'triangle', 0.2); tone(196, 170, 0.4, 'triangle', 0.2, 0.25); },
+  yard: () => { noise(0.05, 0.35, 400); noise(0.05, 0.35, 400, 0.25); tone(800, 800, 0.05, 'square', 0.06, 0.5); },
+  gull: () => { tone(1800, 1300, 0.18, 'sawtooth', 0.04); tone(1700, 1200, 0.15, 'sawtooth', 0.03, 0.22); },
+  bell: () => { tone(N.a5, N.a5, 0.9, 'sine', 0.2); tone(N.a5 * 2.4, N.a5 * 2.4, 0.5, 'sine', 0.05); },
+  thunder: () => noise(1.5, 0.3, 60),
 };
 
 // ---------- effekter ----------
@@ -166,7 +178,7 @@ function trimLoop(src, b) { // AAC kan ha tystnad i början/slutet; hoppa över 
   if (e - a > b.sampleRate * 0.5) { src.loopStart = a / b.sampleRate; src.loopEnd = (e + 1) / b.sampleRate; }
   return src.loopStart || 0;
 }
-function synthCrackle() {  // reserv för växthusets bakgrundssus: mycket lågt brus
+function synthCrackle() {  // reserv för hamnens bakgrundssus: mycket lågt brus
   const sr = ac.sampleRate, b = ac.createBuffer(1, sr * 2, sr), x = b.getChannelData(0); let y = 0;
   for (let i = 0; i < x.length; i++) { y = 0.97 * y + 0.03 * (Math.random() * 2 - 1); x[i] = y * 3 + (Math.random() < 0.0008 ? (Math.random() - 0.5) : 0); }
   return b;
@@ -216,7 +228,7 @@ export function music(name) {
 }
 
 // för testerna: vilka filer som laddats och vilka som inte gick
-window.__ghSound = {
+window.__ttSound = {
   status: () => ({
     ctx: !!ac, muted, musicOff, music: curName, master: master ? master.gain.value : 0,
     loaded: Object.keys(buf).filter((k) => buf[k]), failed: Object.keys(buf).filter((k) => !buf[k]),

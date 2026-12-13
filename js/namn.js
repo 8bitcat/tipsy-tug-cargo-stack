@@ -3,7 +3,7 @@ export const ADJ = {
   sv: ['Glada', 'Soliga', 'Sömniga', 'Flitiga', 'Modiga', 'Kloka', 'Busiga', 'Snälla', 'Pigga', 'Lugna', 'Nyfikna', 'Stolta', 'Mjuka', 'Kvicka', 'Blyga', 'Lyckliga'],
   en: ['Happy', 'Sunny', 'Sleepy', 'Busy', 'Brave', 'Wise', 'Cheeky', 'Kind', 'Perky', 'Calm', 'Curious', 'Proud', 'Gentle', 'Quick', 'Shy', 'Lucky'],
 };
-export const VAXT = {
-  sv: ['Solrosen', 'Ormbunken', 'Flugsvampen', 'Näckrosen', 'Orkidén', 'Kaktusen', 'Tulpanen'],
-  en: ['Sunflower', 'Fern', 'Mushroom', 'Water Lily', 'Orchid', 'Cactus', 'Tulip'],
+export const NOUN = {
+  sv: ['Måsen', 'Ankaret', 'Fyren', 'Geten', 'Pianot', 'Tunnan', 'Kranen'],
+  en: ['Gull', 'Anchor', 'Lighthouse', 'Goat', 'Piano', 'Barrel', 'Crane'],
 };

@@ -1,15 +1,17 @@
 // Notiserna (grundreglerna: notiser som får folk att komma tillbaka + push från vår egen server).
-// - Lokala notiser schemaläggs när appen går i bakgrunden: «dagens rabatt väntar» nästa dag vid den tid spelaren
-//   brukar spela, en räddningsnotis på kvällen om sviten håller på att gå ut, och en sista efter tre och sju dagar.
+// - Lokala notiser schemaläggs när appen går i bakgrunden: «dagens last väntar» nästa dag vid den tid spelaren
+//   brukar spela, «varvet har byggt klart» när en båtdel är färdig, en räddningsnotis på kvällen om sviten håller på
+//   att gå ut, och en sista efter tre och sju dagar.
 //   Texterna roteras (12 varianter) så att samma inte kommer två gånger i rad.
-// - Pushkoden skickas till tipsytug.8bitcat.io (server/), som skickar vänpush («X löste dagens rabatt på 1:42»)
-//   och en «växterna saknar dig»-push till den som inte öppnat spelet på 6 dagar.
+// - Pushkoden skickas till tipsytug.8bitcat.io (server/), som skickar vänpush («Maja fick 14 saker hela vägen fram på dagens tur»)
+//   och en «öborna saknar dig»-push till den som inte öppnat spelet på 6 dagar.
 // Regler: högst 2 lokala per dag, inga 21–08, lov frågas efter första lösta banorna (inte vid start) med spelets egen
 // ruta före Apples, och efter 14 dagar utan appen kommer inget mer lokalt.
 // Läget sparas för sig (tipsytug.notis), så att «Börja om» inte frågar om lov igen.
 import { t } from './i18n.js';
 import { streakNow, giftReady } from './gavor.js';
-import { dailyDone } from './state.js';
+import { save } from './state.js';
+import { PARTS } from './data.js';
 import { hello } from './vanner.js';
 
 const KEY = 'tipsytug.notis';
@@ -18,7 +20,7 @@ const TESTN = (() => { try { return new URLSearchParams(location.search).has('te
 const LN = () => plugins().LocalNotifications || (TESTN ? { checkPermissions: async () => ({ display: 'prompt' }), requestPermissions: async () => ({ display: 'granted' }) } : null);
 const PN = () => plugins().PushNotifications || null;
 const H = 3600000, DAY = 24 * H;
-const IDS = { tomorrow: 501, streak: 502, back3: 503, back7: 504 };
+const IDS = { tomorrow: 501, streak: 502, back3: 503, back7: 504, yard: 505 };
 const st8 = (h) => { try { window.stats8?.h(h); } catch { /* ingen statistik */ } };
 
 function read() { try { return { asked: false, token: '', hours: [], rot: 0, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return { asked: false, token: '', hours: [], rot: 0 }; } }
@@ -28,18 +30,18 @@ export const pushToken = () => (N.on === false ? '' : N.token);
 
 // roterande texter för «kom tillbaka i morgon»
 const DAILY_TEXTS = [
-  'Dagens rabatt väntar – fru Fernsby har sått något nytt.',
-  'En ny rabatt har vuxit fram i natt. Kan du lösa den utan tips?',
-  'Solrosorna har vänt sig mot solen. Dags för dagens rabatt!',
-  'Fru Fernsby har kokat te och ställt fram en ny rabatt.',
-  'Ormbunken gäspar redan. Hinner du lösa dagens rabatt?',
-  'Det droppar från glastaket och jorden är fuktig – perfekt dag att plantera.',
-  'Flugsvampen har hittat en ny vedstock. Kom och titta!',
-  'Dagens rabatt är klurig i dag, säger fru Fernsby.',
-  'Ditt växthus väntar. Nästa kruka är nära!',
-  'Tre stjärnor väntar i dagens rabatt.',
-  'Morgonsolen lyser in i växthuset. Fem lugna minuter med en rabatt?',
-  'Näckrosorna har slagit ut. Dagens rabatt är klar att lösas.',
+  'Fyrvaktaren på Skarpö väntar på sin lins. Dagens last är klar!',
+  'Dagens last ligger på kajen. Får du allt hela vägen fram?',
+  'Kranen är smord och Tuffis har ångan uppe. Dags att lasta!',
+  'Hamnkapten Kajsa har en ny lastlista åt dig.',
+  'Getterna bräker på kajen. De vill ut till holmarna i dag.',
+  'Ett piano väntar på kajen. Lycka till med det!',
+  'Solen glittrar på fjärden. Perfekt väder för en tur.',
+  'Öborna står på bryggan och väntar på sin last.',
+  'Dagens last är knölig i dag, säger Kajsa.',
+  'Tre stjärnor väntar på nästa ö.',
+  'Måsarna har samlats i hamnen. Något är på gång!',
+  'En tårta ska ut till Tårtholmen. Hinner du innan den smälter?',
 ];
 function allowed(ms) {
   const d = new Date(ms);
@@ -59,14 +61,16 @@ export function plan(now = Date.now()) {
   const out = [], n = streakNow(now), todayTaken = !giftReady(now);
   const pick = (k) => t(DAILY_TEXTS[(N.rot + k) % DAILY_TEXTS.length]);
   // i dag: sviten går ut i kväll (bara om dagens kort inte är taget och sviten är värd att rädda)
-  if (!todayTaken && n >= 2 && new Date(now).getHours() < 19) out.push({ id: IDS.streak, prio: 0, t: at(0, 19, 30), body: t('Din svit på {0} dagar går ut i kväll. Ett tryck i växthuset räddar den!', n) });
+  if (!todayTaken && n >= 2 && new Date(now).getHours() < 19) out.push({ id: IDS.streak, prio: 0, t: at(0, 19, 30), body: t('Din svit på {0} dagar går ut i kväll. Ett tryck i hamnen räddar den!', n) });
   out.push({ id: IDS.tomorrow, prio: 1, t: at(1, usualHour()), body: pick(0) });
-  if (todayTaken && n >= 2) out.push({ id: IDS.streak, prio: 0, t: at(1, 19, 30), body: t('Din svit på {0} dagar går ut i kväll. Ett tryck i växthuset räddar den!', n) });
+  if (todayTaken && n >= 2) out.push({ id: IDS.streak, prio: 0, t: at(1, 19, 30), body: t('Din svit på {0} dagar går ut i kväll. Ett tryck i hamnen räddar den!', n) });
   out.push({ id: IDS.back3, prio: 2, t: at(3, 17), body: pick(1) });
-  out.push({ id: IDS.back7, prio: 3, t: at(7, 17, 30), body: t('Fru Fernsby undrar var du är. Ditt växthus och en gåva väntar.') });
+  out.push({ id: IDS.back7, prio: 3, t: at(7, 17, 30), body: t('Kajsa undrar var du är. Tuffis och en gåva väntar i hamnen.') });
+  // varvet har byggt klart (exakt tid, men inte mitt i natten)
+  if (save.build && save.build.done > now) out.push({ id: IDS.yard, prio: 0, t: save.build.done + 60000, body: t('Varvet har byggt klart: {0}. Kom och prova båten!', t(PARTS[save.build.part].sv)), open: 'varv' });
   for (const x of out) { x.t = allowed(x.t); x.title = 'Tipsy Tug: Cargo Stack'; }
   const perDay = new Map(), keep = [];
-  for (const x of out.sort((a, b) => a.prio - b.prio)) { const d = new Date(x.t).toDateString(), c = perDay.get(d) || 0; if (c < 2) { perDay.set(d, c + 1); keep.push(x); } }
+  for (const x of out.sort((a, b) => a.prio - b.prio)) { const d = new Date(x.t).toDateString(), c = perDay.get(d) || 0; if (c < 2 || x.id === IDS.yard) { perDay.set(d, c + 1); keep.push(x); } }
   return keep.filter((x) => x.t > now && x.t < now + 14 * DAY).sort((a, b) => a.t - b.t);
 }
 
@@ -77,7 +81,7 @@ async function schedule() {
     await ln.cancel({ notifications: Object.values(IDS).map((id) => ({ id })) }).catch(() => {});
     const list = plan();
     N.rot = (N.rot + 2) % DAILY_TEXTS.length; persistN();
-    if (list.length) await ln.schedule({ notifications: list.map((x) => ({ id: x.id, title: x.title, body: x.body, extra: { open: x.id === IDS.streak ? 'gava' : 'dagens' }, schedule: { at: new Date(x.t), allowWhileIdle: true } })) });
+    if (list.length) await ln.schedule({ notifications: list.map((x) => ({ id: x.id, title: x.title, body: x.body, extra: { open: x.open || (x.id === IDS.streak ? 'gava' : 'dagens') }, schedule: { at: new Date(x.t), allowWhileIdle: true } })) });
   } catch (e) { console.warn('notiser:', e?.message || e); }
 }
 async function clearLocal() { const ln = LN(); if (!ln) return; try { await ln.cancel({ notifications: Object.values(IDS).map((id) => ({ id })) }); } catch { /* ok */ } }
@@ -115,7 +119,7 @@ export function setNotis(on) {
   hello();
 }
 
-// vid start: lyssna på tryck (djuplänk: notisen öppnar dagens rabatt eller gåvan), pushkoden till servern,
+// vid start: lyssna på tryck (djuplänk: notisen öppnar dagens last, gåvan eller varvet), pushkoden till servern,
 // schemalägg när appen göms
 export function startNotify(G) {
   const h = new Date().getHours(); N.hours.push(h); if (N.hours.length > 14) N.hours.shift(); persistN();

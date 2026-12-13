@@ -1,10 +1,10 @@
-// Vänner och dagens rabatt mot vår egen server (tipsytug.8bitcat.io, se server/README.md). Inget konto och inga
+// Vänner och dagens last mot vår egen server (tipsytug.8bitcat.io, se server/README.md). Inget konto och inga
 // egna namn: telefonen har ett slumpat spelar-id (hemligt) och får en vänkod och ett namn som servern hittar på
-// («Glada Solrosen 42»). Allt fungerar utan nät – då visas bara det som finns sparat.
+// («Glada Måsen 42»). Allt fungerar utan nät – då visas bara det som finns sparat.
 import { SERVER } from './config.js';
 import { LANG } from './i18n.js';
 import { pushToken } from './notify.js';
-import { ADJ, VAXT } from './namn.js';
+import { ADJ, NOUN } from './namn.js';
 
 const KEY = 'tipsytug.vanner';
 function read() { try { return { id: '', kod: '', namn: null, lista: [], ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return { id: '', kod: '', namn: null, lista: [] }; } }
@@ -12,7 +12,7 @@ export const V = read();
 function persistV() { try { localStorage.setItem(KEY, JSON.stringify(V)); } catch { /* ingen lagring */ } }
 if (!/^[0-9a-f]{32}$/.test(V.id)) { const b = new Uint8Array(16); crypto.getRandomValues(b); V.id = [...b].map((x) => x.toString(16).padStart(2, '0')).join(''); persistV(); }
 
-export const nameText = (n) => (n ? `${(ADJ[LANG] || ADJ.en)[n.a] || ''} ${(VAXT[LANG] || VAXT.en)[n.v] || ''} ${n.n}`.trim() : '');
+export const nameText = (n) => (n ? `${(ADJ[LANG] || ADJ.en)[n.a] || ''} ${(NOUN[LANG] || NOUN.en)[n.v] || ''} ${n.n}`.trim() : '');
 const off = () => { try { return new URLSearchParams(location.search).has('utannat'); } catch { return false; } };
 async function post(path, body) {
   if (off()) return { ok: false, fel: 'nat' };
@@ -39,7 +39,7 @@ export async function addFriend(kod) {
   return r;
 }
 export const removeFriend = (kod) => post('/bort', { kod });
-export async function sendDaily(dag, t, h, s) { return post('/dagens', { dag, t: Math.max(5, Math.round(t)), h, s }); }
+export async function sendDaily(dag, n, v) { return post('/dagens', { dag, n: n | 0, v: v | 0 }); }
 export async function loadFriends(dag) {
   const r = await post('/vanner', { dag });
   if (r.ok) { V.kod = r.kod; V.namn = r.namn; V.lista = r.vanner || []; V.hamtad = Date.now(); persistV(); }

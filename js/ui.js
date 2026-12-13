@@ -1,13 +1,14 @@
-// Gränssnittet, ritat i canvas i spelpixlar (heltalsskala). Utseendet är växthusets egna saker: fröpåsar,
-// plantetiketter, kräm papper, terrakotta, emalj och gjutjärn (Fables 9-slice-bilder och tre egna typsnitt).
+// Gränssnittet, ritat i canvas i spelpixlar (heltalsskala). Utseendet är hamnens egna saker: segelduk med rep,
+// målade brädor, mässing och nitar, sjökortspapper och fraktsedlar (9-slice-bilder och tre egna typsnitt i assets/ui).
 // Omedelbart läge: varje bildruta ritas allt om och knapparna registrerar sina träffytor med en funktion.
 import { assets, spr, draw } from './assets.js';
 import { play } from './sound.js';
 
 export const C = {
-  ink: '#1f3a2d', ink2: '#16281f', warm: '#4a2b23', cream: '#f4f1de', cream2: '#e3dcc0', paper: '#fffdf2', sand: '#c9bf9d',
-  green: '#6a9a5b', green2: '#8cbf5f', green3: '#467a4b', leaf: '#b5d97a', sun: '#f2c14e', sun2: '#f9d976', gold: '#d99a2b',
-  terra: '#e07a5f', terra2: '#c45a44', red: '#d1443f', blue: '#5d9fc4', blue2: '#3f74a3', sky: '#bfe3ec', white: '#ffffff', grey: '#a39a7c', dark: '#16281f',
+  ink: '#16243a', ink2: '#0e1828', warm: '#4a2a22', cream: '#f4ecd6', cream2: '#e4d7b6', paper: '#fffdf6', sand: '#c9b791',
+  green: '#74ab4f', green2: '#a7d070', green3: '#4f8540', leaf: '#d6eaa0', sun: '#f5c242', sun2: '#fbdc72', gold: '#d6962a',
+  terra: '#e8603f', terra2: '#a92f26', red: '#d8432f', blue: '#5aa3d4', blue2: '#3a7bb8', sky: '#c4e6f3', white: '#ffffff', grey: '#a2916d', dark: '#16243a',
+  sea: '#3a7bb8', sea2: '#2a5d93', sea3: '#1f4470', sea4: '#172f52', foam: '#eaf6fb', wood: '#ad7a45', wood2: '#5e3b22',
 };
 
 // ---------- text ----------
@@ -151,13 +152,13 @@ export const ui = {
 const isDownAt = (x, y, w, h) => !!(down && down.x === x && down.y === y && down.w === w && down.h === h);
 
 // ---------- knappar ----------
-const TXT = { green: C.ink, terra: C.cream, yellow: C.ink, cream: C.ink, blue: C.cream };
-const SHD = { green: null, terra: null, yellow: null, cream: null, blue: null };
-const FALL = { green: ['#6a9a5b', '#2d5a3d'], terra: ['#e07a5f', '#96402f'], yellow: ['#f2c14e', '#a86f1c'], cream: ['#f4f1de', '#a39a7c'], blue: ['#5d9fc4', '#2c4f7a'] };
+const TXT = { green: C.ink, red: C.paper, yellow: C.ink, cream: C.ink, blue: C.paper };
+const SHD = { green: null, red: '#74201f', yellow: null, cream: null, blue: '#1f4470' };
+const FALL = { green: ['#74ab4f', '#335f35'], red: ['#d8432f', '#74201f'], yellow: ['#f5c242', '#9c6420'], cream: ['#f4ecd6', '#a2916d'], blue: ['#3a7bb8', '#172f52'] };
 // button(ctx, x, y, w, h, label, onTap, { color, icon, font, disabled, sub, sound, dot })
 export function button(ctx, x, y, w, h, label, onTap, o = {}) {
   x = Math.round(x); y = Math.round(y);
-  const color = o.color || 'green', pressed = isDownAt(x, y, w, h) && !o.disabled;
+  const color = o.color || 'cream', pressed = isDownAt(x, y, w, h) && !o.disabled;
   nine(ctx, 'btn_' + color + (pressed ? '_down' : ''), x, y, w, h, (c, X, Y, W, H) => { const [f, e] = FALL[color]; box(c, X, Y, W, H, f, e); });
   const dy = pressed ? 2 : 0, font = o.font || (h >= 26 ? 'big' : 'med');
   const ic = o.icon ? iconW(o.icon) + (label ? 3 : 0) : 0, lw = label ? tw(label, font) : 0;
@@ -186,29 +187,29 @@ export function roundButton(ctx, x, y, name, onTap, o = {}) {
   if (onTap) ui.hit(x - 2, y - 2, size + 4, size + 4, onTap, { sound: o.sound });
 }
 // panel med rubrikskylt och stängknapp → inre rektangel
-export function panel(ctx, x, y, w, h, title, onClose, kind = 'panel_paper') {
+export function panel(ctx, x, y, w, h, title, onClose, kind = 'panel_sail') {
   x = Math.round(x); y = Math.round(y);
   nine(ctx, kind, x, y, w, h);
   ui.block(x, y, w, h);
   let top = y + 8;
   if (title) {
     const tw0 = Math.min(w - 30, tw(title, 'big') + 22);
-    nine(ctx, 'panel_wood', x + ((w - tw0) >> 1), y - 9, tw0, 24, (c, X, Y, W, H) => box(c, X, Y, W, H, '#b98d62', C.warm));
+    nine(ctx, 'panel_plank', x + ((w - tw0) >> 1), y - 9, tw0, 24, (c, X, Y, W, H) => box(c, X, Y, W, H, '#ad7a45', C.warm));
     text(ctx, title, x + (w >> 1), y - 3, { font: 'big', align: 'center', color: C.paper, shadow: C.warm });
     top = y + 20;
   }
   if (onClose) roundButton(ctx, x + w - 19, y - 9, 'close', onClose, { sound: 'close' });
   return { x: x + 9, y: top, w: w - 18, h: y + h - top - 9 };
 }
-export function bar(ctx, x, y, w, v, h = 8) {
+export function bar(ctx, x, y, w, v, h = 8, gold = false) {
   x = Math.round(x); y = Math.round(y);
   nine(ctx, 'bar_bg', x, y, w, h, (c, X, Y, W, H) => box(c, X, Y, W, H, C.cream2, C.ink));
   const f = Math.round((w - 2) * Math.max(0, Math.min(1, v)));
-  if (f >= 4) nine(ctx, 'bar_fill', x + 1, y, f, h, (c, X, Y, W, H) => { c.fillStyle = C.green2; c.fillRect(X, Y + 1, W, H - 2); });
+  if (f >= 4) nine(ctx, gold ? 'bar_fill_gold' : 'bar_fill', x + 1, y, f, h, (c, X, Y, W, H) => { c.fillStyle = gold ? C.sun : C.blue; c.fillRect(X, Y + 1, W, H - 2); });
 }
 export function stars(ctx, x, y, n, big = false) {
   const sz = big ? 24 : 16;
   for (let i = 0; i < 3; i++) icon(ctx, (big ? 'star_big' : 'star') + (i < n ? '' : '_empty'), x + i * (sz + 1), y);
 }
-export const dim = (ctx, a = 0.5) => { ctx.fillStyle = `rgba(22,40,31,${a})`; ctx.fillRect(0, 0, ui.W, ui.H); };
+export const dim = (ctx, a = 0.5) => { ctx.fillStyle = `rgba(14,24,40,${a})`; ctx.fillRect(0, 0, ui.W, ui.H); };
 export const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;

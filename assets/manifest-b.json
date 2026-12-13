@@ -1,0 +1,519 @@
+{
+ "sprites": {
+  "tug_stern": {
+   "file": "boats/tug_stern.png",
+   "w": 30,
+   "h": 40
+  },
+  "tug_mid": {
+   "file": "boats/tug_mid.png",
+   "w": 8,
+   "h": 40
+  },
+  "tug_bow": {
+   "file": "boats/tug_bow.png",
+   "w": 22,
+   "h": 40
+  },
+  "barge_stern": {
+   "file": "boats/barge_stern.png",
+   "w": 18,
+   "h": 40
+  },
+  "barge_mid": {
+   "file": "boats/barge_mid.png",
+   "w": 8,
+   "h": 40
+  },
+  "barge_bow": {
+   "file": "boats/barge_bow.png",
+   "w": 14,
+   "h": 40
+  },
+  "cat_stern": {
+   "file": "boats/cat_stern.png",
+   "w": 22,
+   "h": 40
+  },
+  "cat_mid": {
+   "file": "boats/cat_mid.png",
+   "w": 8,
+   "h": 40
+  },
+  "cat_bow": {
+   "file": "boats/cat_bow.png",
+   "w": 18,
+   "h": 40
+  },
+  "steam_stern": {
+   "file": "boats/steam_stern.png",
+   "w": 34,
+   "h": 40
+  },
+  "steam_mid": {
+   "file": "boats/steam_mid.png",
+   "w": 8,
+   "h": 40
+  },
+  "steam_bow": {
+   "file": "boats/steam_bow.png",
+   "w": 22,
+   "h": 40
+  },
+  "keel_1": {
+   "file": "boats/keel_1.png",
+   "w": 40,
+   "h": 10
+  },
+  "keel_2": {
+   "file": "boats/keel_2.png",
+   "w": 40,
+   "h": 10
+  },
+  "keel_3": {
+   "file": "boats/keel_3.png",
+   "w": 40,
+   "h": 10
+  },
+  "smoke": {
+   "file": "boats/smoke.png",
+   "w": 10,
+   "h": 10,
+   "frames": 6,
+   "fps": 8
+  },
+  "wake": {
+   "file": "boats/wake.png",
+   "w": 24,
+   "h": 8,
+   "frames": 4,
+   "fps": 8
+  },
+  "crate": {
+   "file": "cargo/crate.png",
+   "w": 16,
+   "h": 16,
+   "frames": 2,
+   "fps": 6
+  },
+  "ic_crate": {
+   "file": "cargo/ic_crate.png",
+   "w": 12,
+   "h": 12
+  },
+  "crate_long": {
+   "file": "cargo/crate_long.png",
+   "w": 28,
+   "h": 12,
+   "frames": 2,
+   "fps": 6
+  },
+  "ic_crate_long": {
+   "file": "cargo/ic_crate_long.png",
+   "w": 12,
+   "h": 12
+  },
+  "barrel": {
+   "file": "cargo/barrel.png",
+   "w": 14,
+   "h": 14,
+   "frames": 2,
+   "fps": 6
+  },
+  "ic_barrel": {
+   "file": "cargo/ic_barrel.png",
+   "w": 12,
+   "h": 12
+  },
+  "goat": {
+   "file": "cargo/goat.png",
+   "w": 22,
+   "h": 18,
+   "frames": 4,
+   "anims": {
+    "idle": [
+     0,
+     1,
+     1
+    ],
+    "chew": [
+     0,
+     2,
+     4
+    ],
+    "bleat": [
+     2,
+     1,
+     1
+    ],
+    "blink": [
+     3,
+     1,
+     1
+    ]
+   }
+  },
+  "ic_goat": {
+   "file": "cargo/ic_goat.png",
+   "w": 12,
+   "h": 12
+  },
+  "piano": {
+   "file": "cargo/piano.png",
+   "w": 32,
+   "h": 26,
+   "frames": 2,
+   "fps": 6
+  },
+  "ic_piano": {
+   "file": "cargo/ic_piano.png",
+   "w": 12,
+   "h": 12
+  },
+  "cake": {
+   "file": "cargo/cake.png",
+   "w": 18,
+   "h": 14,
+   "frames": 2,
+   "fps": 6
+  },
+  "ic_cake": {
+   "file": "cargo/ic_cake.png",
+   "w": 12,
+   "h": 12
+  },
+  "lens": {
+   "file": "cargo/lens.png",
+   "w": 16,
+   "h": 20,
+   "frames": 2,
+   "fps": 6
+  },
+  "ic_lens": {
+   "file": "cargo/ic_lens.png",
+   "w": 12,
+   "h": 12
+  },
+  "plant": {
+   "file": "cargo/plant.png",
+   "w": 12,
+   "h": 22,
+   "frames": 2,
+   "fps": 6
+  },
+  "ic_plant": {
+   "file": "cargo/ic_plant.png",
+   "w": 12,
+   "h": 12
+  },
+  "chair": {
+   "file": "cargo/chair.png",
+   "w": 16,
+   "h": 20,
+   "frames": 2,
+   "fps": 6
+  },
+  "ic_chair": {
+   "file": "cargo/ic_chair.png",
+   "w": 12,
+   "h": 12
+  },
+  "milkcan": {
+   "file": "cargo/milkcan.png",
+   "w": 10,
+   "h": 16,
+   "frames": 2,
+   "fps": 6
+  },
+  "ic_milkcan": {
+   "file": "cargo/ic_milkcan.png",
+   "w": 12,
+   "h": 12
+  },
+  "haybale": {
+   "file": "cargo/haybale.png",
+   "w": 22,
+   "h": 14,
+   "frames": 2,
+   "fps": 6
+  },
+  "ic_haybale": {
+   "file": "cargo/ic_haybale.png",
+   "w": 12,
+   "h": 12
+  },
+  "clock": {
+   "file": "cargo/clock.png",
+   "w": 10,
+   "h": 30,
+   "frames": 2,
+   "fps": 6
+  },
+  "ic_clock": {
+   "file": "cargo/ic_clock.png",
+   "w": 12,
+   "h": 12
+  },
+  "fishbox": {
+   "file": "cargo/fishbox.png",
+   "w": 24,
+   "h": 10,
+   "frames": 2,
+   "fps": 6
+  },
+  "ic_fishbox": {
+   "file": "cargo/ic_fishbox.png",
+   "w": 12,
+   "h": 12
+  },
+  "sack": {
+   "file": "cargo/sack.png",
+   "w": 16,
+   "h": 12,
+   "frames": 2,
+   "fps": 6
+  },
+  "ic_sack": {
+   "file": "cargo/ic_sack.png",
+   "w": 12,
+   "h": 12
+  },
+  "bathtub": {
+   "file": "cargo/bathtub.png",
+   "w": 30,
+   "h": 14,
+   "frames": 2,
+   "fps": 6
+  },
+  "ic_bathtub": {
+   "file": "cargo/ic_bathtub.png",
+   "w": 12,
+   "h": 12
+  },
+  "tuba": {
+   "file": "cargo/tuba.png",
+   "w": 18,
+   "h": 20,
+   "frames": 2,
+   "fps": 6
+  },
+  "ic_tuba": {
+   "file": "cargo/ic_tuba.png",
+   "w": 12,
+   "h": 12
+  },
+  "kajsa": {
+   "file": "chars/kajsa.png",
+   "w": 24,
+   "h": 36,
+   "frames": 16,
+   "anims": {
+    "idle": [
+     0,
+     4,
+     4
+    ],
+    "wave": [
+     4,
+     4,
+     6
+    ],
+    "point": [
+     8,
+     2,
+     3
+    ],
+    "cheer": [
+     10,
+     4,
+     8
+    ],
+    "worry": [
+     14,
+     2,
+     4
+    ]
+   }
+  },
+  "kajsa_face_neutral": {
+   "file": "chars/kajsa_face_neutral.png",
+   "w": 40,
+   "h": 40
+  },
+  "kajsa_face_happy": {
+   "file": "chars/kajsa_face_happy.png",
+   "w": 40,
+   "h": 40
+  },
+  "kajsa_face_wow": {
+   "file": "chars/kajsa_face_wow.png",
+   "w": 40,
+   "h": 40
+  },
+  "kajsa_face_worry": {
+   "file": "chars/kajsa_face_worry.png",
+   "w": 40,
+   "h": 40
+  },
+  "islander_a": {
+   "file": "chars/islander_a.png",
+   "w": 14,
+   "h": 22,
+   "frames": 6,
+   "anims": {
+    "idle": [
+     0,
+     2,
+     2
+    ],
+    "cheer": [
+     2,
+     2,
+     6
+    ],
+    "sad": [
+     4,
+     2,
+     2
+    ]
+   }
+  },
+  "islander_b": {
+   "file": "chars/islander_b.png",
+   "w": 14,
+   "h": 22,
+   "frames": 6,
+   "anims": {
+    "idle": [
+     0,
+     2,
+     2
+    ],
+    "cheer": [
+     2,
+     2,
+     6
+    ],
+    "sad": [
+     4,
+     2,
+     2
+    ]
+   }
+  },
+  "islander_c": {
+   "file": "chars/islander_c.png",
+   "w": 14,
+   "h": 22,
+   "frames": 6,
+   "anims": {
+    "idle": [
+     0,
+     2,
+     2
+    ],
+    "cheer": [
+     2,
+     2,
+     6
+    ],
+    "sad": [
+     4,
+     2,
+     2
+    ]
+   }
+  },
+  "gull": {
+   "file": "chars/gull.png",
+   "w": 16,
+   "h": 10,
+   "frames": 4,
+   "fps": 8
+  },
+  "gull_sit": {
+   "file": "chars/gull_sit.png",
+   "w": 12,
+   "h": 10,
+   "frames": 2,
+   "fps": 2
+  },
+  "splash": {
+   "file": "fx/splash.png",
+   "w": 28,
+   "h": 22,
+   "frames": 6,
+   "fps": 12
+  },
+  "splash_small": {
+   "file": "fx/splash_small.png",
+   "w": 14,
+   "h": 10,
+   "frames": 4,
+   "fps": 12
+  },
+  "ripple": {
+   "file": "fx/ripple.png",
+   "w": 20,
+   "h": 5,
+   "frames": 4,
+   "fps": 6
+  },
+  "buoy": {
+   "file": "fx/buoy.png",
+   "w": 14,
+   "h": 14,
+   "frames": 2,
+   "fps": 2
+  },
+  "coin": {
+   "file": "fx/coin.png",
+   "w": 8,
+   "h": 8,
+   "frames": 4,
+   "fps": 10
+  },
+  "star_fly": {
+   "file": "fx/star_fly.png",
+   "w": 14,
+   "h": 14,
+   "frames": 4,
+   "fps": 12
+  },
+  "sparkle": {
+   "file": "fx/sparkle.png",
+   "w": 9,
+   "h": 9,
+   "frames": 4,
+   "fps": 10
+  },
+  "dust": {
+   "file": "fx/dust.png",
+   "w": 8,
+   "h": 8,
+   "frames": 4,
+   "fps": 12
+  },
+  "note": {
+   "file": "fx/note.png",
+   "w": 8,
+   "h": 8
+  },
+  "heart": {
+   "file": "fx/heart.png",
+   "w": 8,
+   "h": 8
+  },
+  "bubble_bleat": {
+   "file": "fx/bubble_bleat.png",
+   "w": 12,
+   "h": 10
+  },
+  "confetti": {
+   "file": "fx/confetti.png",
+   "w": 4,
+   "h": 4,
+   "frames": 6
+  }
+ }
+}

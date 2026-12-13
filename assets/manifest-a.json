@@ -1,0 +1,316 @@
+{
+ "sprites": {
+  "sky_1": {
+   "file": "env/sky_1.png",
+   "w": 8,
+   "h": 260,
+   "tile": true
+  },
+  "sky_2": {
+   "file": "env/sky_2.png",
+   "w": 8,
+   "h": 260,
+   "tile": true
+  },
+  "sky_3": {
+   "file": "env/sky_3.png",
+   "w": 8,
+   "h": 260,
+   "tile": true
+  },
+  "sky_storm": {
+   "file": "env/sky_storm.png",
+   "w": 8,
+   "h": 260,
+   "tile": true
+  },
+  "cloud_a": {
+   "file": "env/cloud_a.png",
+   "w": 48,
+   "h": 16
+  },
+  "cloud_b": {
+   "file": "env/cloud_b.png",
+   "w": 32,
+   "h": 12
+  },
+  "cloud_c": {
+   "file": "env/cloud_c.png",
+   "w": 24,
+   "h": 10
+  },
+  "cloud_storm_a": {
+   "file": "env/cloud_storm_a.png",
+   "w": 64,
+   "h": 22
+  },
+  "cloud_storm_b": {
+   "file": "env/cloud_storm_b.png",
+   "w": 40,
+   "h": 16
+  },
+  "sun": {
+   "file": "env/sun.png",
+   "w": 24,
+   "h": 24
+  },
+  "isles_1": {
+   "file": "env/isles_1.png",
+   "w": 160,
+   "h": 40,
+   "tile": true
+  },
+  "isles_2": {
+   "file": "env/isles_2.png",
+   "w": 160,
+   "h": 40,
+   "tile": true
+  },
+  "isles_3": {
+   "file": "env/isles_3.png",
+   "w": 160,
+   "h": 40,
+   "tile": true
+  },
+  "isles_near_1": {
+   "file": "env/isles_near_1.png",
+   "w": 200,
+   "h": 56
+  },
+  "isles_near_2": {
+   "file": "env/isles_near_2.png",
+   "w": 200,
+   "h": 56
+  },
+  "isles_near_3": {
+   "file": "env/isles_near_3.png",
+   "w": 200,
+   "h": 56
+  },
+  "wave_tile": {
+   "file": "env/wave_tile.png",
+   "w": 32,
+   "h": 6,
+   "frames": 4,
+   "fps": 6,
+   "tile": true
+  },
+  "glint": {
+   "file": "env/glint.png",
+   "w": 7,
+   "h": 3,
+   "frames": 4,
+   "fps": 8
+  },
+  "foam": {
+   "file": "env/foam.png",
+   "w": 12,
+   "h": 5,
+   "frames": 4,
+   "fps": 8
+  },
+  "rain": {
+   "file": "env/rain.png",
+   "w": 32,
+   "h": 64,
+   "tile": true
+  },
+  "lightning": {
+   "file": "env/lightning.png",
+   "w": 24,
+   "h": 80,
+   "frames": 3,
+   "fps": 12
+  },
+  "quay": {
+   "file": "harbor/quay.png",
+   "w": 72,
+   "h": 120,
+   "deck": 56,
+   "water": 92
+  },
+  "crane_base": {
+   "file": "harbor/crane_base.png",
+   "w": 32,
+   "h": 40
+  },
+  "crane_mast": {
+   "file": "harbor/crane_mast.png",
+   "w": 16,
+   "h": 16,
+   "tile": true
+  },
+  "crane_cab": {
+   "file": "harbor/crane_cab.png",
+   "w": 32,
+   "h": 28,
+   "boom_y": 9
+  },
+  "crane_boom": {
+   "file": "harbor/crane_boom.png",
+   "w": 16,
+   "h": 10,
+   "tile": true
+  },
+  "crane_boom_end": {
+   "file": "harbor/crane_boom_end.png",
+   "w": 10,
+   "h": 12
+  },
+  "crane_trolley": {
+   "file": "harbor/crane_trolley.png",
+   "w": 16,
+   "h": 9
+  },
+  "crane_hook": {
+   "file": "harbor/crane_hook.png",
+   "w": 12,
+   "h": 14
+  },
+  "warehouse": {
+   "file": "harbor/warehouse.png",
+   "w": 56,
+   "h": 48
+  },
+  "dock_island": {
+   "file": "harbor/dock_island.png",
+   "w": 64,
+   "h": 88,
+   "deck": 48,
+   "water": 72
+  },
+  "bollard": {
+   "file": "harbor/bollard.png",
+   "w": 8,
+   "h": 8
+  },
+  "flag": {
+   "file": "harbor/flag.png",
+   "w": 12,
+   "h": 16,
+   "frames": 4,
+   "fps": 6
+  },
+  "chart_paper": {
+   "file": "chart/chart_paper.png",
+   "w": 64,
+   "h": 64,
+   "tile": true
+  },
+  "chart_water_1": {
+   "file": "chart/chart_water_1.png",
+   "w": 64,
+   "h": 64,
+   "tile": true
+  },
+  "chart_water_2": {
+   "file": "chart/chart_water_2.png",
+   "w": 64,
+   "h": 64,
+   "tile": true
+  },
+  "chart_water_3": {
+   "file": "chart/chart_water_3.png",
+   "w": 64,
+   "h": 64,
+   "tile": true
+  },
+  "chart_isle_a": {
+   "file": "chart/chart_isle_a.png",
+   "w": 20,
+   "h": 18
+  },
+  "chart_isle_b": {
+   "file": "chart/chart_isle_b.png",
+   "w": 24,
+   "h": 20
+  },
+  "chart_isle_c": {
+   "file": "chart/chart_isle_c.png",
+   "w": 28,
+   "h": 22
+  },
+  "chart_isle_d": {
+   "file": "chart/chart_isle_d.png",
+   "w": 34,
+   "h": 26
+  },
+  "chart_isle_e": {
+   "file": "chart/chart_isle_e.png",
+   "w": 22,
+   "h": 24
+  },
+  "chart_isle_f": {
+   "file": "chart/chart_isle_f.png",
+   "w": 30,
+   "h": 20
+  },
+  "chart_compass": {
+   "file": "chart/chart_compass.png",
+   "w": 40,
+   "h": 40
+  },
+  "chart_mark_done": {
+   "file": "chart/chart_mark_done.png",
+   "w": 12,
+   "h": 14
+  },
+  "chart_mark_next": {
+   "file": "chart/chart_mark_next.png",
+   "w": 18,
+   "h": 18,
+   "frames": 4,
+   "fps": 6
+  },
+  "chart_mark_lock": {
+   "file": "chart/chart_mark_lock.png",
+   "w": 12,
+   "h": 12
+  },
+  "chart_storm": {
+   "file": "chart/chart_storm.png",
+   "w": 20,
+   "h": 16,
+   "frames": 2,
+   "fps": 3
+  },
+  "chart_tug": {
+   "file": "chart/chart_tug.png",
+   "w": 14,
+   "h": 10
+  },
+  "chart_monster": {
+   "file": "chart/chart_monster.png",
+   "w": 24,
+   "h": 14
+  },
+  "yard_bg": {
+   "file": "yard/yard_bg.png",
+   "w": 200,
+   "h": 150,
+   "ground": 134
+  },
+  "yard_blocks": {
+   "file": "yard/yard_blocks.png",
+   "w": 24,
+   "h": 10
+  },
+  "yard_spark": {
+   "file": "yard/yard_spark.png",
+   "w": 8,
+   "h": 8,
+   "frames": 4,
+   "fps": 12
+  },
+  "yard_scaffold": {
+   "file": "yard/yard_scaffold.png",
+   "w": 40,
+   "h": 48
+  },
+  "title_bg": {
+   "file": "title/title_bg.png",
+   "w": 240,
+   "h": 300
+  }
+ }
+}

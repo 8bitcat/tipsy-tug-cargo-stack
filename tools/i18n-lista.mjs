@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const unq = (s) => s.replace(/\\(['"\\])/g, '$1').replace(/\\n/g, '\n');
-export const jsFiles = () => fs.readdirSync(path.join(ROOT, 'js')).filter((f) => f.endsWith('.js') && !f.startsWith('i18n') && f !== 'banor.js').map((f) => 'js/' + f);
+export const jsFiles = () => fs.readdirSync(path.join(ROOT, 'js')).filter((f) => f.endsWith('.js') && !f.startsWith('i18n') && f !== 'data.js').map((f) => 'js/' + f);
 const lineOf = (src, ix) => src.slice(0, ix).split('\n').length;
 
 // → Map(nyckel → ['fil:rad', …])
@@ -29,10 +29,6 @@ export async function collectKeys() {
     const src = rd(f);
     for (const m of src.matchAll(/(?<![\w.$])t\(\s*(['"])((?:(?!\1)[^\\\n]|\\.)*)\1/g)) add(unq(m[2]), f + ':' + lineOf(src, m.index));
   }
-  // 2a. texts.js (inga beroenden, kan läsas in direkt)
-  const T = await import(pathToFileURL(path.join(ROOT, 'js/texts.js')).href);
-  for (const r of Object.values(T.RULES)) for (const s of [r.name, r.short, r.where, ...(r.rule || [])]) add(s, find('js/texts.js', s));
-  for (const steps of Object.values(T.TUTORIAL)) for (const st of steps) add(st.s, find('js/texts.js', st.s));
   // 2b. tabeller i filer som behöver webbläsaren: läs strängarna ur källkoden
   const grab = (f, re, block = null) => {
     let src = rd(f), off = 0;
@@ -42,9 +38,10 @@ export async function collectKeys() {
     if (!n) throw new Error(`${f}: inga strängar för ${re} – har tabellen bytt form?`);
   };
   grab('js/kop.js', /\b(?:name|desc): (['"])((?:(?!\1)[^\\\n]|\\.)*)\1/g, /export const PRODUCTS = \{[\s\S]*?\n\};/);
-  grab('js/state.js', /\bname: (['"])((?:(?!\1)[^\\\n]|\\.)*)\1/g, /export const ROOMS = \[[\s\S]*?\n\];/);
+  grab('js/data.js', /\bsv: (['"])((?:(?!\1)[^\\\n]|\\.)*)\1/g, /export const CARGO = \{[\s\S]*?\n\};/);
+  grab('js/data.js', /\bsv: (['"])((?:(?!\1)[^\\\n]|\\.)*)\1/g, /export const PARTS = \{[\s\S]*?\n\};/);
   grab('js/notify.js', /^\s*(['"])((?:(?!\1)[^\\\n]|\\.)*)\1,?\s*$/gm, /const DAILY_TEXTS = \[[\s\S]*?\n\];/);
-  grab('js/play.js', /\bshort: (['"])((?:(?!\1)[^\\\n]|\\.)*)\1/g);
+  grab('js/play.js', /\bs: (['"])((?:(?!\1)[^\\\n]|\\.)*)\1/g);
   // 2c. sakerna i rummen
   for (const l of ['a', 'b', 'c']) {
     const f = `assets/manifest-${l}.json`; if (!fs.existsSync(path.join(ROOT, f))) continue;
