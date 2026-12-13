@@ -1,0 +1,9 @@
+{
+  "name": "tipsy-tug-cargo-stack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tipsy Tug: Cargo Stack (io.eightbitcat.tipsytug)",
+  "scripts": { "serve": "node tools/serve.mjs", "test": "node tools/prov.mjs" },
+  "devDependencies": { "playwright": "1.65.2" }
+}

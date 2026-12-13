@@ -7,3 +7,5 @@
 - 2026-12-13 Pixelgrafiken ritas av Claude i kod (Python/Pillow), uppdelad på tre samtidiga grafiker efter docs/GRAFIK-SPEC.md och en gemensam palett kring konceptets fem färger: A miljön, B båtar/last/figurer, C gränssnittet med tre egna typsnitt. Grafikkortets AI används till musik och ljud (samma val som Greenhouse: handritade pixlar blir renare, går att animera och lastens storlek måste stämma exakt med fysiken).
 - 2026-12-13 Båtarna byggs av akter + kaklad mittbit + för, så att «bredare däck» syns som ett längre skrov.
 - 2026-12-13 Guiden är hamnkapten Kajsa (egen figur).
+- 2026-12-13 Namnet under ikonen på hemskärmen (CFBundleDisplayName) är «Tipsy Tug», eftersom hela namnet kortas av iOS.
+- 2026-12-14 AI-ljudet (ACE-Step 3 låtar, Stable Audio 28 ljud) står som gpu:28 / job-000031 i grafikkortskön och startades fristående (ai-ljud/tt_start.cmd); kedjan väntar själv på sin tur. Spelet har syntljud som reserv tills filerna finns.

@@ -5,3 +5,4 @@ build/
 *.ipa
 .xtool/
 .build/
+assets/_preview/
