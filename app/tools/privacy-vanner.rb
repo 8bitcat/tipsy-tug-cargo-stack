@@ -1,4 +1,4 @@
-# Tipsy Tug: Cargo Stack: pushkoden (DEVICE_ID) och resultatet på Dagens rabatt som vänner ser (GAMEPLAY_CONTENT), syfte
+# Tipsy Tug: Cargo Stack: pushkoden (DEVICE_ID) och resultatet på dagens last som vänner ser (GAMEPLAY_CONTENT), syfte
 # APP_FUNCTIONALITY, inte kopplat till användaren. Kopia av stats-server/tools/privacy-statistik.rb med andra datatyper.
 #   ruby app/tools/privacy-vanner.rb io.eightbitcat.tipsytug [visa|lagg-till]
 

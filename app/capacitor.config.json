@@ -2,13 +2,13 @@
   "appId": "io.eightbitcat.tipsytug",
   "appName": "Tipsy Tug: Cargo Stack",
   "webDir": "www",
-  "backgroundColor": "#1f3a2d",
+  "backgroundColor": "#16243a",
   "ios": {
     "contentInset": "never",
     "scrollEnabled": false,
     "allowsLinkPreview": false,
     "preferredContentMode": "mobile",
-    "backgroundColor": "#1f3a2d"
+    "backgroundColor": "#16243a"
   },
   "plugins": {
     "CapacitorUpdater": {
@@ -29,7 +29,7 @@
       ]
     },
     "LocalNotifications": {
-      "iconColor": "#6a9a5b"
+      "iconColor": "#d8432f"
     }
   }
 }

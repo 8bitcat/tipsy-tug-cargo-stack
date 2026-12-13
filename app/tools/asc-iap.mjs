@@ -17,7 +17,7 @@ const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR,
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6846880727';   // Tipsy Tug: Cargo Stack
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const BILD = path.join(STORE, 'iap', 'granskning.jpg');   // butiken i spelet, 1242×2208 (node tools/shot.mjs --en --size iap --only butik)
-const REVIEW = 'Open the shop with the basket button on the start screen. The Gardener\'s Key (non-consumable) opens every room including the Cactus Corner, removes the waiting time for hints and doubles the growth points for the tipsytug. The Cactus Corner (non-consumable) opens the fourth room with 60 extra puzzles; it is the fourth room on the level map (arrow to the right three times) and shows a button to the shop. The Watering Can (consumable) gives 15 hints; a hint is used with the water drop button at the top right of a puzzle. Non-consumables can be restored with Restore purchases in the shop. The 600 puzzles in the eight other rooms (the later ones open with stars earned by playing) and the daily puzzle are free and can be finished without buying anything. No account needed.';
+const REVIEW = 'Open the shop with the treasure chest button on the start screen (or tap the coin counter). The Captain\'s Fleet (non-consumable) unlocks three more boats (barge, catamaran, steamer), chosen in the Shipyard (wrench button), and doubles the coins paid for every trip. The Shipyard Pack (non-consumable) gives 3,000 coins, upgrades the deck and the keel one level each and finishes a part that is being built at once. The Life Buoy (consumable) gives 10 undos (Undo button while loading) and 5 life buoys, which each catch the first item that falls overboard on a trip. Non-consumables can be restored with Restore purchases in the shop or in Settings. All 30 islands, the daily cargo and the weekend storm run are free and can be finished without buying anything. No account needed.';
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 function jwt() {
@@ -43,12 +43,12 @@ const tyst404 = (pr) => pr.catch((e) => { if (e.status === 404) return null; thr
 // ---------- köpen (1.0, betalplanen i KONCEPT.md; innehållet som i js/kop.js PRODUCTS). Namn ≤ 30, beskrivning ≤ 45 tecken. ----------
 const PFX = 'io.eightbitcat.tipsytug.';
 const PRODUKTER = [
-  { sku: PFX + 'key', typ: 'NON_CONSUMABLE', usd: 7.99, loc: {
-    'en-US': ["Gardener's Key", 'All rooms, no hint wait, double growth'], sv: ['Trädgårdsmästarens nyckel', 'Alla rum, tips utan väntan, dubbel tillväxt'] } },
-  { sku: PFX + 'cactus', typ: 'NON_CONSUMABLE', usd: 2.99, loc: {
-    'en-US': ['Cactus Corner', '60 new puzzles with the cactus'], sv: ['Kaktushörnan', '60 nya banor med kaktusen'] } },
-  { sku: PFX + 'can', typ: 'CONSUMABLE', usd: 1.99, loc: {
-    'en-US': ['Watering Can', '15 hints that show a safe square'], sv: ['Vattenkanna', '15 tips som visar en säker ruta'] } },
+  { sku: PFX + 'fleet', typ: 'NON_CONSUMABLE', usd: 8.99, loc: {
+    'en-US': ["The Captain's Fleet", 'Barge, catamaran, steamer and 2x coins'], sv: ['Kaptensflottan', 'Pråm, katamaran, ångbåt och dubbla mynt'] } },
+  { sku: PFX + 'yard', typ: 'NON_CONSUMABLE', usd: 4.99, loc: {
+    'en-US': ['Shipyard Pack', 'Wider deck, ballast keel, 3,000 coins'], sv: ['Varvspaketet', 'Bredare däck, köl med barlast, 3 000 mynt'] } },
+  { sku: PFX + 'buoy', typ: 'CONSUMABLE', usd: 1.99, loc: {
+    'en-US': ['Life Buoy', '10 undos and 5 life buoys'], sv: ['Räddningsboj', '10 ångra-drag och 5 räddningsbojar'] } },
 ];
 for (const P of PRODUKTER) {
   P.namn = P.loc['en-US'][0];   // referensnamnet i App Store Connect
