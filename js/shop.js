@@ -3,6 +3,7 @@
 // Engångsköpen går att återställa; kassapåsarna är förbrukningsköp och bokförs per transaktions-id, så att samma
 // köp aldrig ger kassa två gånger. Webben har inga köp ("Finns i appen"). ?testkop=1 låtsas köpa (testerna).
 import { kop, persistKop, grantProduct, PRODUCTS } from './kop.js';
+import { LANG } from './i18n.js';
 
 const PFX = 'io.eightbitcat.tipsytug.';
 const consumable = (k) => !PRODUCTS[k]?.once;
@@ -12,7 +13,7 @@ export const canBuy = () => !!plug() || TEST;
 const prices = {};
 const st8 = (h) => { try { window.stats8?.h(h); } catch { /* ingen statistik */ } };
 let kopPagar = false;                                    // ett köp via buy() pågår (statistiken räknar det där)
-export const priceText = (k) => prices[k] || '';      // Apples pris i spelarens valuta; tomt tills StoreKit svarat (aldrig ett hårdkodat pris)
+export const priceText = (k) => prices[k] || (TEST && PRODUCTS[k] ? (LANG === 'sv' ? PRODUCTS[k].sek : PRODUCTS[k].usd) : '');      // Apples pris i spelarens valuta; tomt tills StoreKit svarat (aldrig ett hårdkodat pris)
 
 function book(tx) {
   const id = String(tx?.productIdentifier || '');

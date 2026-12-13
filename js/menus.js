@@ -152,7 +152,7 @@ export function makeMenus(G) {
         if (focus === k && Math.floor(time * 3) % 2) { c.strokeStyle = C.sun; c.lineWidth = 1; c.strokeRect(p.x + 0.5, yy + 0.5, p.w - 1, rowH - 5); }
         icon(c, pr.icon, p.x + 6, yy + 6);
         text(c, t(pr.name), p.x + 26, yy + 6, { color: big ? C.paper : C.ink, shadow: big ? C.warm : null });
-        para(c, t(pr.desc), p.x + 26, yy + 18, p.w - 90, { font: 'small', color: big ? C.cream : C.blue2, lh: 8 });
+        para(c, t(pr.desc), p.x + 26, yy + 18, p.w - 90, { font: 'small', color: big ? C.ink2 : C.blue2, lh: 8 });
         if (k === 'yard' && G.yardOfferLeft?.()) text(c, t('Startpaket: {0} h kvar', Math.ceil(G.yardOfferLeft() / 3600e3)), p.x + 26, yy + rowH - 13, { font: 'small', color: C.red });
         buyBtn(c, k, p.x + p.w - 59, yy + rowH - 33, 54);
         yy += rowH;
