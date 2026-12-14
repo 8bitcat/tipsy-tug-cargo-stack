@@ -18,3 +18,4 @@
 - 2026-12-14 Bygge 1 har knappraden 8 px för lågt på iPad (texterna «Vrid»/«Ångra» kapas). Rättat i js/play.js efter att bygget kopierat webbkoden; går ut som självuppdatering 1.0.1 med ljudet, butiksbilderna tas med rättningen.
 - 2026-12-14 Bygge 2 fastnade i PROCESSING hos Apple (>75 min, utan fel). Café Tycoons uppladdning samtidigt står likadant, alltså långsamt hos Apple. Bygger inte om; väntar på VALID och skickar in med bygge 2.
 - 2026-12-14 07:10 Kontrolltornet «Pusha alla»: 1.0 bygge 2 står WAITING_FOR_REVIEW sedan 03:47. Nästa steg är Apples granskning; ljud-OTA 1.0.1 väntar på gpu-kön (job-000031, plats 11). Inget nytt bygge behövs (ljudet går via självuppdatering).
+- 2026-12-14 13:02 Kontrolltornet «Pusha alla»: 1.0 bygge 2 fortfarande WAITING_FOR_REVIEW; Carl INSTALLED i TestFlight. Ljud-OTA 1.0.1 väntar på gpu-kön (job-000031, plats 10). Inget annat steg återstår före Apples svar.
