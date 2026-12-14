@@ -9,3 +9,9 @@
 - 2026-12-13 Guiden är hamnkapten Kajsa (egen figur).
 - 2026-12-13 Namnet under ikonen på hemskärmen (CFBundleDisplayName) är «Tipsy Tug», eftersom hela namnet kortas av iOS.
 - 2026-12-14 AI-ljudet (ACE-Step 3 låtar, Stable Audio 28 ljud) står som gpu:28 / job-000031 i grafikkortskön och startades fristående (ai-ljud/tt_start.cmd); kedjan väntar själv på sin tur. Spelet har syntljud som reserv tills filerna finns.
+- 2026-12-14 Bygge 1 skickas med syntljuden: AI-ljudjobbet har ~9 ljudjobb före sig i grafikkortskön (flera timmar). Ljudfilerna går ut som självuppdatering (tools/slapp.mjs) när de är klara – ingen ny App Store-version behövs.
+- 2026-12-14 Krängningsmätaren visar vinkeln 1:1 (tavlans färger gäller ±30°), som grafikern ritat den.
+- 2026-12-14 Köpen: Kaptensflottan $8.99, Varvspaketet $4.99, Räddningsboj $1.99 (betalplanen, USA som basland). Lönen för en tur utan stjärnor betalas ändå för det som kom fram (minus halva värdet av det som föll i).
+- 2026-12-14 Webben och integritetssidan: publikt repo 8bitcat/tipsy-tug-cargo-stack med GitHub Pages (som de andra spelen). Lokala grenen heter master och pushas till main.
+- 2026-12-14 Servern tipsytug.8bitcat.io: Cloudflare Worker på gratisnivån (som de andra spelen), servertestet godkänt mot workers.dev-adressen medan DNS för egna domänen slog igenom.
+- 2026-12-14 App Store: kategori Games → Puzzle + Casual, 4+, gratis, alla länder utom Kina, undertitel «Stack cargo, ride the waves» / «Stapla lasten, trotsa vågorna».
