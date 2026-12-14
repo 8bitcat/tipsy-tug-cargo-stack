@@ -15,3 +15,4 @@
 - 2026-12-14 Webben och integritetssidan: publikt repo 8bitcat/tipsy-tug-cargo-stack med GitHub Pages (som de andra spelen). Lokala grenen heter master och pushas till main.
 - 2026-12-14 Servern tipsytug.8bitcat.io: Cloudflare Worker på gratisnivån (som de andra spelen), servertestet godkänt mot workers.dev-adressen medan DNS för egna domänen slog igenom.
 - 2026-12-14 App Store: kategori Games → Puzzle + Casual, 4+, gratis, alla länder utom Kina, undertitel «Stack cargo, ride the waves» / «Stapla lasten, trotsa vågorna».
+- 2026-12-14 Bygge 1 har knappraden 8 px för lågt på iPad (texterna «Vrid»/«Ångra» kapas). Rättat i js/play.js efter att bygget kopierat webbkoden; går ut som självuppdatering 1.0.1 med ljudet, butiksbilderna tas med rättningen.

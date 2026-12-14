@@ -327,7 +327,7 @@ export function makePlay(G, isl) {
         text(ctx, fit(ws, ui.W - 80, 'small'), ui.W - 4, top + 52, { font: 'small', align: 'right', color: C.paper, outline: C.ink });
       }
       // knapparna
-      const by = bot - 30;
+      const by = bot - 38;
       btnRect.rot = { x: 8, y: by + 2, w: 24, h: 24 };
       const round = hook.id && CARGO[hook.id].round;
       roundButton(ctx, 8, by + 2, 'rotate', rotate, { sound: round ? 'fel' : 'click' });
