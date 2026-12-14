@@ -21,6 +21,8 @@ const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error' && !/stats\.8bitcat|tipsytug\.8bitcat|ERR_|Failed to load resource/.test(m.text())) errors.push('console: ' + m.text()); });
+const ljud = { ok: new Set(), fel: new Set() };   // ljudfilerna ska finnas och laddas (README i audio/)
+page.on('response', (r) => { const m = r.url().match(/audio\/(.+\.m4a)/); if (m) (r.ok() ? ljud.ok : ljud.fel).add(m[1]); });
 const shot = async (n) => { await page.screenshot({ path: path.join(OUT, `prov-${lang}-${n}.png`) }); console.log('bild', n); };
 const ev = (f, a) => page.evaluate(f, a);
 
@@ -70,6 +72,11 @@ await ev(() => window.__tt.G.scene._test.castOff());
 await wait(7000); await shot('11-o20-resan');
 await page.waitForFunction(() => window.__tt.G.menus.open === 'harbor', null, { timeout: 20000 });
 await wait(2500); await shot('12-o20-hamnen');
+// ljudet låses upp av ett riktigt tryck (pointerdown); sist, så att det inte stör flödet ovan
+await page.mouse.click(2, 2);
+for (let i = 0; i < 60 && ljud.ok.size + ljud.fel.size < 31; i++) await wait(500);
 await browser.close(); srv.close();
+console.log(`ljud: ${ljud.ok.size} filer laddade${ljud.fel.size ? `, ${ljud.fel.size} fel: ${[...ljud.fel].join(', ')}` : ''}`);
+if (ljud.fel.size) errors.push('ljudfiler laddades inte: ' + [...ljud.fel].join(', '));
 if (errors.length) { console.log('FEL:\n' + [...new Set(errors)].join('\n')); process.exit(1); }
 console.log('inga fel i konsolen');
